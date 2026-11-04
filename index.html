@@ -581,6 +581,35 @@ body.ist-admin [data-sort] { -webkit-touch-callout: none; }
 .bestellung__weg:hover { color: var(--color-danger); text-decoration: underline; text-underline-offset: 3px; }
 
 /* ==========================================================
+   Archiv (Admin)
+========================================================== */
+
+.archiv-leiste { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-bottom: var(--space-5); }
+.archiv-suche { position: relative; flex: 1; min-width: 14rem; }
+.archiv-suche svg { position: absolute; left: var(--space-3); top: 50%; width: 1.1rem; height: 1.1rem; transform: translateY(-50%); color: var(--color-text-muted); pointer-events: none; }
+.archiv-suche input, .archiv-leiste select { width: 100%; height: 2.75rem; padding: 0 var(--space-3) 0 2.5rem; border-radius: var(--radius-sm); border: 1px solid var(--color-border); background: var(--color-background); font: inherit; color: inherit; }
+.archiv-leiste select { width: auto; padding: 0 var(--space-3); }
+.archiv-leiste .btn { height: 2.75rem; }
+.archiv-summe { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-2); margin-bottom: var(--space-4); font-size: var(--font-size-sm); color: var(--color-text-secondary); }
+.archiv-summe b { color: var(--color-text-primary); font-weight: 500; font-variant-numeric: tabular-nums; }
+.archiv-summe small { margin-left: auto; font-size: var(--font-size-xs); color: var(--color-text-muted); }
+.archiv { display: flex; flex-direction: column; gap: var(--space-2); }
+.archiv-zeile { border-radius: var(--radius-md); background: var(--color-surface-secondary); overflow: hidden; }
+.archiv-zeile.is-grau { opacity: .6; }
+.archiv-zeile.is-offen { opacity: 1; }
+.archiv-zeile__kopf { display: grid; grid-template-columns: 7rem minmax(8rem, 1fr) minmax(0, 2fr) 6rem 6rem; gap: var(--space-4); align-items: center; width: 100%; padding: var(--space-3) var(--space-5); text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.archiv-zeile__kopf:hover { background: rgba(59, 52, 45, .04); }
+.archiv-zeile__kopf small { display: block; font-size: var(--font-size-xs); color: var(--color-text-muted); }
+.archiv-zeile__datum { font-variant-numeric: tabular-nums; }
+.archiv-zeile__wer { font-weight: 500; overflow-wrap: anywhere; }
+.archiv-zeile__wer small { font-weight: 400; }
+.archiv-zeile__was { font-size: var(--font-size-sm); color: var(--color-text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.archiv-zeile__status { justify-self: start; padding: .15rem .6rem; border-radius: 999px; background: var(--color-background); font-size: var(--font-size-xs); color: var(--color-text-secondary); }
+.archiv-zeile__status.is-neu { color: var(--color-primary); font-weight: 500; }
+.archiv-zeile__summe { text-align: right; font-variant-numeric: tabular-nums; }
+.archiv-zeile__detail { display: flex; flex-direction: column; gap: var(--space-3); padding-bottom: var(--space-4); }
+.archiv-zeile__fuss { padding: 0 var(--space-6); font-size: var(--font-size-xs); color: var(--color-text-muted); }
+/* ==========================================================
    Kunden-Konten (Admin)
 ========================================================== */
 
@@ -883,6 +912,12 @@ body.ist-admin [data-sort] { -webkit-touch-callout: none; }
     .sort__text { display: none; }
     .bestellung__kopf, .bestellung__pos, .bestellung__fuss { padding-left: var(--space-4); padding-right: var(--space-4); }
     .bestellung__notiz-kunde { margin: 0 var(--space-4); }
+    .archiv-zeile__kopf { grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-1) var(--space-3); padding: var(--space-3) var(--space-4); }
+    .archiv-zeile__wer { grid-area: 1 / 1; } .archiv-zeile__summe { grid-area: 1 / 2; }
+    .archiv-zeile__was { grid-area: 2 / 1 / 3 / 3; }
+    .archiv-zeile__datum { grid-area: 3 / 1; } .archiv-zeile__status { grid-area: 3 / 2; justify-self: end; }
+    .archiv-zeile__fuss { padding: 0 var(--space-4); }
+    .archiv-summe small { margin-left: 0; width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -919,6 +954,8 @@ body.ist-admin [data-sort] { -webkit-touch-callout: none; }
     <symbol id="i-wash" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="13" r="4.5"/><path d="M8 6.5h.01M11 6.5h5"/><path d="M5 5l14 14" /></symbol>
     <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7z"/></symbol>
     <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.8-3.6 3.9-6 7.5-6s6.7 2.4 7.5 6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
     <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></symbol>
 </svg>
 
@@ -967,6 +1004,7 @@ body.ist-admin [data-sort] { -webkit-touch-callout: none; }
         <a href="#pflege" data-tab="pflege">Pflege &amp; Infos</a>
         <a href="#bestellungen" data-tab="bestellungen" data-nur-admin hidden>Bestellungen<span class="tabs__n" id="bestellAnzahl" hidden></span></a>
         <a href="#kunden" data-tab="kunden" data-nur-admin hidden>Kunden</a>
+        <a href="#archiv" data-tab="archiv" data-nur-admin hidden>Archiv</a>
     </nav>
     <div class="container hero__content">
         <div>
@@ -983,6 +1021,7 @@ body.ist-admin [data-sort] { -webkit-touch-callout: none; }
     <section class="panel page" data-page="warenkorb" id="pageKorb" aria-label="Warenkorb" hidden></section>
     <section class="panel page" data-page="bestellungen" id="pageBestell" aria-label="Bestellungen" hidden></section>
     <section class="panel page" data-page="kunden" id="pageKunden" aria-label="Kunden" hidden></section>
+    <section class="panel page" data-page="archiv" id="pageArchiv" aria-label="Archiv" hidden></section>
     <section class="panel" data-page="modelle" aria-label="Filter">
         <div class="panel__top">
             <button type="button" class="filter-btn" id="filterBtn" aria-expanded="false" aria-controls="filterBox">
@@ -1372,6 +1411,9 @@ async function syncAdmin() {
     await holeFarben();
     await schluesselBereit();
     await holeBestellungen();
+    // Archiv: jede Bestellung gleich dazulegen (Fehler halten den restlichen Abgleich nicht auf)
+    try { await archivAbgleich(); } catch (err) { console.warn('Archiv', err); }
+    if (seite() === 'archiv' && !document.activeElement?.closest('#pageArchiv')) { renderArchiv(); renderStats(); }
     // Kunden-Konten: Fehler hier sollen den restlichen Abgleich nicht aufhalten (Hinweis steht auf der Seite „Kunden“)
     try {
         await holeKundenzugang();
@@ -1874,6 +1916,7 @@ function renderStats() {
         : s === 'pflege' ? [['PLA', 'Aus Maisstärke']]
         : s === 'bestellungen' ? (bestellungen ? STATUS.map(x => [sichtbareBestellungen().filter(b => (statusVon(b.nummer).status || 'neu') === x.id).length, x.name]) : [])
         : s === 'kunden' ? [[aktiveKunden().length, 'Konten'], [aktiveKunden().reduce((n, k) => n + ((wunschlisten[k.id] || {}).ids || []).length, 0), 'Gemerkt'], [sichtbareBestellungen().filter(b => b.konto).length, 'Bestellungen']]
+        : s === 'archiv' ? (archiv.geladen ? (z => [[z.length, 'Bestellungen'], [z.reduce((n, b) => n + b.positionen.reduce((s2, p) => s2 + p.menge, 0), 0), 'Stück'], [euro(z.reduce((s2, b) => s2 + b.summe, 0)), 'Summe']])(archivAlle().filter(zaehlt)) : [])
         : s === 'warenkorb' ? (gesendet || !korb().length ? [] : [[korb().reduce((a, z) => a + z.menge, 0), 'Stück'], [euro(korb().reduce((a, z) => a + zeilenPreis(liste.find(m => m.id === z.id), z) * z.menge, 0)), 'Summe']])
         : isAdmin()
         ? [[liste.length, 'Modelle'], [liste.filter(m => m.ams).length, 'Mit AMS'], [Math.round(liste.reduce((a, m) => a + m.stunden, 0)) + ' h', 'Druckzeit gesamt']]
@@ -1895,6 +1938,7 @@ const SEITEN = {
     warenkorb: { titel: 'Dein<br>Warenkorb.', label: 'Bestellanfrage' },
     bestellungen: { titel: 'Eingegangene<br>Bestellungen.', label: 'Bestellungen', admin: true },
     kunden: { titel: 'Deine<br>Kunden.', label: 'Kunden-Konten', admin: true },
+    archiv: { titel: 'Alle<br>Bestellungen.', label: 'Archiv', admin: true },
 };
 const seite = () => { const s = location.hash.slice(1); return SEITEN[s] && (!SEITEN[s].admin || rolle === 'admin') ? s : 'modelle'; };
 
@@ -1972,6 +2016,7 @@ function renderSeite() {
     if (s === 'warenkorb') renderKorb();
     if (s === 'bestellungen') renderBestellungen();
     if (s === 'kunden') renderKunden();
+    if (s === 'archiv') renderArchiv();
     document.querySelectorAll('[data-nur-admin]').forEach(el => el.hidden = rolle !== 'admin');
     // Kunden: Merkliste und Warenkorb; im Admin-Bereich unnötig
     $('merkBtn').hidden = $('korbBtn').hidden = isAdmin();
@@ -2394,6 +2439,7 @@ async function holeBestellungen() {
 function mischeBestellungen() {
     bestellungen = [...repoBestellungen, ...Object.values((galerie && galerie.manuell) || {})];
     renderBestellAnzahl();
+    if (!remote && rolle === 'admin') archivAbgleich();
 }
 
 const statusVon = nr => (galerie && galerie.bestellstatus[nr]) || {};
@@ -2433,17 +2479,7 @@ function renderBestellungen() {
                     </div>
                     <div class="bestellung__summe"><strong>${euro(b.summe)}</strong><small>${b.positionen.reduce((n, p) => n + p.menge, 0)} Stück</small></div>
                 </div>
-                <div class="bestellung__pos">${b.positionen.map(p => `
-                    <div class="pos">
-                        <div class="pos__bild bildrahmen">${modelleJetzt.some(m => m.id === p.id) ? `<img data-bild="${esc(p.id)}" alt="">` : ''}</div>
-                        <div>
-                            <p class="pos__name">${p.menge} × ${esc(p.name)}</p>
-                            <p class="pos__info">${p.kat ? esc(p.kat) : ''}${p.id ? ` · Nr. ${esc(p.id)}` : ''}${p.eigen ? ` · ${p.eigen.gramm} g · ${dauer(p.eigen.stunden)}` : ''}${p.option ? ` · ${esc(p.art)}: <b>${esc(p.option)}</b>` : ''}</p>
-                            ${p.teile.length ? `<p class="pos__info">${p.teile.map(t => `${t.teil ? esc(t.teil) + ': ' : ''}${t.farbe ? `${dotHtml(t.hex)}${esc(t.farbe)}${t.material ? ` (${esc(t.material)})` : ''}${t.leer ? ' – momentan leer' : ''}` : 'Farbe nach Absprache'}`).join(' · ')}</p>` : ''}
-                        </div>
-                        <div class="pos__preis">${euro(p.einzelpreis * p.menge)}${p.menge > 1 ? `<small>je ${euro(p.einzelpreis)}</small>` : ''}</div>
-                    </div>`).join('')}
-                </div>
+                <div class="bestellung__pos">${positionenHtml(b, modelleJetzt)}</div>
                 ${b.notiz ? `<p class="bestellung__notiz-kunde"><b>${b.quelle === 'manuell' ? 'Notiz' : 'Notiz vom Kunden'}</b>${esc(b.notiz)}</p>` : ''}
                 <div class="bestellung__fuss">
                     <div class="seg seg--hell" role="group" aria-label="Status">${STATUS.map(x => `<button type="button" class="${st(b) === x.id ? 'is-active' : ''}" data-bestell-status="${esc(b.nummer)}" data-s="${x.id}">${x.name}</button>`).join('')}</div>
@@ -2455,11 +2491,26 @@ function renderBestellungen() {
     ladeBilder($('pageBestell'));
 }
 
+// Positionen einer Bestellung (Bestellbereich und Archiv)
+function positionenHtml(b, modelleJetzt = modelle()) {
+    return b.positionen.map(p => `
+        <div class="pos">
+            <div class="pos__bild bildrahmen">${modelleJetzt.some(m => m.id === p.id) ? `<img data-bild="${esc(p.id)}" alt="">` : ''}</div>
+            <div>
+                <p class="pos__name">${p.menge} × ${esc(p.name)}</p>
+                <p class="pos__info">${p.kat ? esc(p.kat) : ''}${p.id ? ` · Nr. ${esc(p.id)}` : ''}${p.eigen ? ` · ${p.eigen.gramm} g · ${dauer(p.eigen.stunden)}` : ''}${p.option ? ` · ${esc(p.art)}: <b>${esc(p.option)}</b>` : ''}</p>
+                ${p.teile.length ? `<p class="pos__info">${p.teile.map(t => `${t.teil ? esc(t.teil) + ': ' : ''}${t.farbe ? `${dotHtml(t.hex)}${esc(t.farbe)}${t.material ? ` (${esc(t.material)})` : ''}${t.leer ? ' – momentan leer' : ''}` : 'Farbe nach Absprache'}`).join(' · ')}</p>` : ''}
+            </div>
+            <div class="pos__preis">${euro(p.einzelpreis * p.menge)}${p.menge > 1 ? `<small>je ${euro(p.einzelpreis)}</small>` : ''}</div>
+        </div>`).join('');
+}
+
 function bestellAendern(nr, aenderung) {
     galerie.bestellstatus[nr] = { ...statusVon(nr), ...aenderung, updated: Date.now() };
     speichern();
     renderBestellAnzahl();
     renderStats();
+    if (!remote) archivAbgleich();   // lokale Vorschau: sonst macht das der Abgleich mit GitHub
 }
 // Löschen ohne Rückfrage: sofort weg, 5 Sekunden „Rückgängig“, danach wird die Datei entfernt
 function bestellLoeschen(nr) {
@@ -2469,6 +2520,8 @@ function bestellLoeschen(nr) {
     renderBestellungen();
     const t = setTimeout(async () => {
         if (!statusVon(nr).geloescht) return;
+        // Erst wenn die Bestellung sicher im Archiv liegt, wird sie wirklich entfernt. Sonst bleibt sie nur ausgeblendet.
+        if (!(await archivSichern(b))) { toast('Archiv nicht erreichbar: Die Bestellung bleibt gespeichert, nur ausgeblendet.'); return; }
         if (b.quelle === 'manuell') { delete galerie.manuell[nr]; speichern(); }
         else if (!remote) schreibListe(VORSCHAU_BESTELLUNGEN, liesListe(VORSCHAU_BESTELLUNGEN).filter(x => x.nummer !== nr));
         else if (b.datei) { try { await gh(BESTELL_REPO, b.datei.pfad, { method: 'DELETE', body: { message: `Bestellung ${nr} gelöscht`, sha: b.datei.sha } }); } catch (err) {} }
@@ -2480,6 +2533,215 @@ function bestellLoeschen(nr) {
         bestellAendern(nr, { geloescht: false });
         renderBestellungen();
     } });
+}
+
+/* ==========================================================
+   Archiv: jede Bestellung, für immer
+   Eigenes privates Repo modell-galerie-archiv, unabhängig vom Code der Galerie.
+   Pro Jahr zwei Dateien: bestellungen-JJJJ.json (alles, lesbar, unverschlüsselt) und bestellungen-JJJJ.csv (für Excel).
+   Der Admin-Bereich übernimmt bei jedem Abgleich alle Bestellungen (aus dem Bestell-Repo und von Hand erfasste)
+   samt Status und eigener Notiz. Aus dem Archiv wird nie etwas gelöscht. „Löschen“ im Bestellbereich vermerkt nur „entfernt“.
+========================================================== */
+
+const ARCHIV_REPO = 'haidinga/modell-galerie-archiv';
+const VORSCHAU_ARCHIV = 'bergliacht-galerie-archiv-vorschau';
+const archiv = { jahre: {}, csvShas: {}, geladen: false, fehler: '' };   // jahre: 'JJJJ' -> { sha, daten: { jahr, bestellungen: { nummer: eintrag } } }
+let archivKette = Promise.resolve();   // Schreibvorgänge nacheinander, damit sich nichts überholt
+const archivNacheinander = fn => (archivKette = archivKette.then(fn, fn));
+const jahrVon = b => String(new Date(b.zeit).getFullYear());
+const STATUS_NAME = id => (STATUS.find(x => x.id === id) || STATUS[0]).name;
+
+const ARCHIV_FORMAT = `# Archiv der Modell-Galerie
+
+Hier liegt jede Bestellung der Galerie (galerie.bergliacht.at), unabhängig vom Code der Galerie.
+Die Galerie schreibt nur dazu, sie löscht nie etwas.
+
+- \`bestellungen-JJJJ.json\`: alle Bestellungen eines Jahres, Schlüssel = Bestellnummer.
+  Felder: nummer, zeit (ms seit 1970), name, konto/benutzer (Kunden-Konto), quelle (galerie | manuell), test (aus der Admin-Kundenansicht),
+  notiz (vom Kunden), positionen [{ id, name, kat, menge, einzelpreis, art/option (Größe/Variante), teile [{ teil, farbe, material, hex }], eigen { gramm, stunden } }],
+  summe, status (neu | arbeit | erledigt | bezahlt), meineNotiz, entfernt (im Bestellbereich gelöscht), archiviert, geaendert.
+- \`bestellungen-JJJJ.csv\`: dieselben Bestellungen als Tabelle für Excel (Semikolon, UTF-8).
+`;
+
+function archivEintrag(b) {
+    const s = statusVon(b.nummer);
+    const { datei, updated, ...rest } = b;
+    return { ...rest, quelle: b.quelle || 'galerie', status: s.status || 'neu', ...(s.notiz ? { meineNotiz: s.notiz } : {}), ...(s.geloescht ? { entfernt: true } : {}) };
+}
+const ohneZeiten = x => { if (!x) return ''; const { archiviert, geaendert, ...r } = x; return JSON.stringify(r); };
+
+async function archivLaden() {
+    if (!remote) {
+        try { const v = JSON.parse(localStorage.getItem(VORSCHAU_ARCHIV)) || {}; for (const [j, d] of Object.entries(v)) if (!archiv.jahre[j]) archiv.jahre[j] = { daten: d }; } catch (e) {}
+        archiv.geladen = true;
+        return true;
+    }
+    let liste;
+    try { liste = await gh(ARCHIV_REPO, ''); } catch (err) { if (err.status === 403 || err.status === 404) liste = null; else throw err; }
+    if (!liste) { archiv.fehler = 'fehlt'; return false; }
+    archiv.fehler = '';
+    for (const f of liste) {
+        const csv = f.name.match(/^bestellungen-(\d{4})\.csv$/);
+        if (csv) { archiv.csvShas[csv[1]] = f.sha; continue; }
+        const m = f.name.match(/^bestellungen-(\d{4})\.json$/);
+        if (!m) continue;
+        const j = archiv.jahre[m[1]];
+        if (j && j.sha === f.sha) continue;
+        const r = await holeJson(ARCHIV_REPO, f.path);
+        archiv.jahre[m[1]] = { sha: r.sha, daten: { jahr: +m[1], bestellungen: {}, ...(r.daten || {}) } };
+    }
+    if (!liste.some(f => f.name === 'FORMAT.md')) {
+        try { await gh(ARCHIV_REPO, 'FORMAT.md', { method: 'PUT', body: { message: 'Beschreibung des Archivs', content: b64encode(ARCHIV_FORMAT) } }); } catch (e) {}
+    }
+    archiv.geladen = true;
+    return true;
+}
+
+// Alle aktuellen Bestellungen ins Archiv übernehmen (nur Neues oder Geändertes wird geschrieben)
+function archivAbgleich(zusatz) {
+    return archivNacheinander(async () => {
+        if (rolle !== 'admin' || !bestellungen) return false;
+        if (!(await archivLaden())) return false;
+        const jetzt = Date.now(), geaendert = new Set();
+        for (const b of [...bestellungen, ...(zusatz || [])]) {
+            const j = jahrVon(b);
+            const jahr = archiv.jahre[j] || (archiv.jahre[j] = { daten: { jahr: +j, bestellungen: {} } });
+            const alt = jahr.daten.bestellungen[b.nummer], neu = archivEintrag(b);
+            if (ohneZeiten(alt) === ohneZeiten(neu)) continue;
+            jahr.daten.bestellungen[b.nummer] = { ...neu, archiviert: alt ? alt.archiviert : jetzt, geaendert: jetzt };
+            geaendert.add(j);
+        }
+        for (const j of geaendert) await archivSchreiben(j);
+        if (geaendert.size && seite() === 'archiv' && !document.activeElement?.closest('#pageArchiv')) { renderArchiv(); renderStats(); }
+        return true;
+    });
+}
+// Vor dem Entfernen aus dem Bestellbereich: true, wenn die Bestellung sicher im Archiv steht
+async function archivSichern(b) {
+    try {
+        if (!(await archivAbgleich([b]))) return false;
+        const e = archiv.jahre[jahrVon(b)]?.daten.bestellungen[b.nummer];
+        return !!e && (!remote || !!archiv.jahre[jahrVon(b)].sha);
+    } catch (err) { return false; }
+}
+
+async function archivSchreiben(j) {
+    const jahr = archiv.jahre[j];
+    if (!remote) {
+        try { localStorage.setItem(VORSCHAU_ARCHIV, JSON.stringify(Object.fromEntries(Object.entries(archiv.jahre).map(([k, v]) => [k, v.daten])))); } catch (e) {}
+        return;
+    }
+    let ok = false;
+    for (let versuch = 0; versuch < 4 && !ok; versuch++) {
+        try {
+            const r = await gh(ARCHIV_REPO, `bestellungen-${j}.json`, { method: 'PUT', body: { message: `Archiv ${j}`, content: b64encode(JSON.stringify(jahr.daten, null, 2)), ...(jahr.sha ? { sha: jahr.sha } : {}) } });
+            jahr.sha = r.content.sha;
+            ok = true;
+        } catch (err) {
+            if (err.status !== 409 && err.status !== 422) throw err;
+            // Ein anderes Gerät war schneller: zusammenführen, pro Bestellung gewinnt die jüngere Fassung
+            const r = await holeJson(ARCHIV_REPO, `bestellungen-${j}.json`);
+            jahr.sha = r.sha;
+            for (const [nr, e] of Object.entries((r.daten && r.daten.bestellungen) || {})) {
+                const meins = jahr.daten.bestellungen[nr];
+                if (!meins || (e.geaendert || 0) > (meins.geaendert || 0)) jahr.daten.bestellungen[nr] = e;
+            }
+        }
+    }
+    if (!ok) throw new Error('Archiv nicht gespeichert');
+    // Dieselben Bestellungen als Tabelle daneben (einfaches Format, das jede Tabellenkalkulation öffnet)
+    const csv = archivCsv(Object.values(jahr.daten.bestellungen).sort((a, b) => a.zeit - b.zeit));
+    try {
+        const c = await gh(ARCHIV_REPO, `bestellungen-${j}.csv`);
+        if (!c || b64decode(c.content) !== csv) {
+            const r = await gh(ARCHIV_REPO, `bestellungen-${j}.csv`, { method: 'PUT', body: { message: `Archiv ${j} (Tabelle)`, content: b64encode('﻿' + csv), ...(c ? { sha: c.sha } : {}) } });
+            archiv.csvShas[j] = r.content.sha;
+        }
+    } catch (e) { console.warn('Archiv-Tabelle nicht geschrieben', e); }
+}
+
+// Tabelle: eine Zeile pro Bestellung, Semikolon und Komma-Zahlen wie in einem deutschen Excel
+function archivCsv(liste) {
+    const feld = v => { const s = String(v ?? ''); return /[;"\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+    const zahl = v => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',');
+    const kopf = ['Nummer', 'Datum', 'Uhrzeit', 'Name', 'Konto', 'Quelle', 'Status', 'Modelle', 'Stück', 'Summe (€)', 'Notiz Kunde', 'Meine Notiz', 'Entfernt', 'Test'];
+    const zeilen = liste.map(b => {
+        const d = new Date(b.zeit);
+        const modelle = b.positionen.map(p => `${p.menge} × ${p.name}${p.option ? ` (${p.art}: ${p.option})` : ''}${p.teile && p.teile.length ? ' – ' + p.teile.map(t => (t.teil ? t.teil + ': ' : '') + (t.farbe || 'Farbe nach Absprache')).join(', ') : ''} à ${zahl(p.einzelpreis)} €`).join(' | ');
+        return [b.nummer, d.toLocaleDateString('de-AT'), d.toLocaleTimeString('de-AT', { hour: '2-digit', minute: '2-digit' }), b.name, b.benutzer || '',
+            b.quelle === 'manuell' ? 'von Hand' : 'Galerie', STATUS_NAME(b.status), modelle, b.positionen.reduce((n, p) => n + p.menge, 0), zahl(b.summe),
+            b.notiz || '', b.meineNotiz || '', b.entfernt ? 'ja' : '', b.test ? 'ja' : ''].map(feld).join(';');
+    });
+    return [kopf.join(';'), ...zeilen].join('\r\n') + '\r\n';
+}
+
+/* ---------- Seite „Archiv“ (Admin): Suche, Jahr, Monat, Summen, Export ---------- */
+let archivSuche = '', archivJahr = 'alle', archivMonat = 'alle', archivOffen = null;
+const archivAlle = () => Object.values(archiv.jahre).flatMap(j => Object.values(j.daten.bestellungen || {})).sort((a, b) => b.zeit - a.zeit);
+const zaehlt = b => !b.test && !b.entfernt;   // Summen ohne Tests und ohne entfernte Bestellungen
+function archivGefiltert() {
+    const q = archivSuche.trim().toLowerCase();
+    return archivAlle().filter(b => (archivJahr === 'alle' || jahrVon(b) === archivJahr)
+        && (archivMonat === 'alle' || String(new Date(b.zeit).getMonth() + 1) === archivMonat)
+        && (!q || [b.nummer, b.name, b.benutzer, b.notiz, b.meineNotiz, ...b.positionen.map(p => p.name + ' ' + (p.option || ''))].filter(Boolean).join(' ').toLowerCase().includes(q)));
+}
+function renderArchiv() {
+    if (rolle !== 'admin' || seite() !== 'archiv') return;
+    if (remote && archiv.fehler) {
+        $('pageArchiv').innerHTML = `<div class="kunden-setup"><h3>Archiv einrichten</h3>
+            <p>Das Archiv braucht ein eigenes privates Repo. Bis es da ist, bleiben alle Bestellungen wie bisher im Bestellbereich gespeichert, und gelöschte Bestellungen werden nur ausgeblendet.</p>
+            <p>1. Auf github.com ein neues <b>privates</b> Repo <b>modell-galerie-archiv</b> anlegen, mit „Add a README file“.<br>
+            2. Den <b>Admin-Token</b> bearbeiten: Repository modell-galerie-archiv dazunehmen, Contents „Read and write“.<br>
+            3. Diese Seite neu laden. Alle bisherigen Bestellungen kommen dann automatisch ins Archiv.</p></div>`;
+        return;
+    }
+    if (!archiv.geladen) { $('pageArchiv').innerHTML = '<div class="loading">Archiv wird geladen …</div>'; return; }
+    const jahre = [...new Set(archivAlle().map(jahrVon))].sort().reverse();
+    const monate = Array.from({ length: 12 }, (_, i) => [String(i + 1), new Date(2026, i, 1).toLocaleString('de-AT', { month: 'long' })]);
+    $('pageArchiv').innerHTML = `
+        <div class="archiv-leiste">
+            <label class="archiv-suche"><svg class="icon"><use href="#i-search"/></svg><input type="search" id="archivSuche" value="${esc(archivSuche)}" placeholder="Name, Nummer, Modell" aria-label="Archiv durchsuchen"></label>
+            <select data-archiv="jahr" aria-label="Jahr"><option value="alle">Alle Jahre</option>${jahre.map(j => `<option${j === archivJahr ? ' selected' : ''}>${j}</option>`).join('')}</select>
+            <select data-archiv="monat" aria-label="Monat"><option value="alle">Alle Monate</option>${monate.map(([v, n]) => `<option value="${v}"${v === archivMonat ? ' selected' : ''}>${n}</option>`).join('')}</select>
+            <button type="button" class="btn btn--dark" data-archiv-export><svg class="icon"><use href="#i-download"/></svg>Excel-Datei</button>
+        </div>
+        <div id="archivListe"></div>`;
+    renderArchivListe();
+}
+function renderArchivListe() {
+    const liste = archivGefiltert(), z = liste.filter(zaehlt);
+    const datum = t => new Date(t).toLocaleDateString('de-AT', { day: '2-digit', month: '2-digit', year: 'numeric' });
+    $('archivListe').innerHTML = `
+        <p class="archiv-summe"><b>${z.length}</b> ${z.length === 1 ? 'Bestellung' : 'Bestellungen'} · <b>${z.reduce((n, b) => n + b.positionen.reduce((s, p) => s + p.menge, 0), 0)}</b> Stück · Summe <b>${euro(z.reduce((s, b) => s + b.summe, 0))}</b>
+            ${liste.length > z.length ? `<small>dazu ${liste.length - z.length} grau: Test oder im Bestellbereich gelöscht, nicht mitgezählt</small>` : ''}</p>
+        ${liste.length ? `<div class="archiv">${liste.map(b => `
+            <article class="archiv-zeile${archivOffen === b.nummer ? ' is-offen' : ''}${zaehlt(b) ? '' : ' is-grau'}">
+                <button type="button" class="archiv-zeile__kopf" data-archiv-auf="${esc(b.nummer)}" aria-expanded="${archivOffen === b.nummer}">
+                    <span class="archiv-zeile__datum">${datum(b.zeit)}<small>${esc(b.nummer)}</small></span>
+                    <span class="archiv-zeile__wer">${esc(b.name)}<small>${[b.benutzer ? 'Konto ' + esc(b.benutzer) : '', b.quelle === 'manuell' ? 'von Hand' : '', b.test ? 'Test' : '', b.entfernt ? 'entfernt' : ''].filter(Boolean).join(' · ')}</small></span>
+                    <span class="archiv-zeile__was">${esc(b.positionen.map(p => `${p.menge} × ${p.name}`).join(', '))}</span>
+                    <span class="archiv-zeile__status is-${esc(b.status)}">${STATUS_NAME(b.status)}</span>
+                    <span class="archiv-zeile__summe">${euro(b.summe)}</span>
+                </button>
+                ${archivOffen === b.nummer ? `<div class="archiv-zeile__detail">
+                    <div class="bestellung__pos">${positionenHtml(b)}</div>
+                    ${b.notiz ? `<p class="bestellung__notiz-kunde"><b>${b.quelle === 'manuell' ? 'Notiz' : 'Notiz vom Kunden'}</b>${esc(b.notiz)}</p>` : ''}
+                    ${b.meineNotiz ? `<p class="bestellung__notiz-kunde"><b>Meine Notiz</b>${esc(b.meineNotiz)}</p>` : ''}
+                    <p class="archiv-zeile__fuss">Eingegangen ${new Date(b.zeit).toLocaleString('de-AT', { dateStyle: 'medium', timeStyle: 'short' })} · im Archiv seit ${new Date(b.archiviert).toLocaleDateString('de-AT')}${b.entfernt ? ' · im Bestellbereich gelöscht' : ''}</p>
+                </div>` : ''}
+            </article>`).join('')}</div>`
+        : `<div class="empty">${archivAlle().length ? 'Keine Bestellungen in dieser Auswahl.' : 'Noch keine Bestellungen im Archiv.'}</div>`}`;
+    ladeBilder($('archivListe'));
+}
+function archivExport() {
+    const liste = archivGefiltert().sort((a, b) => a.zeit - b.zeit);
+    const teil = [archivJahr !== 'alle' ? archivJahr : '', archivMonat !== 'alle' ? String(archivMonat).padStart(2, '0') : ''].filter(Boolean).join('-');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['﻿' + archivCsv(liste)], { type: 'text/csv;charset=utf-8' }));
+    a.download = `galerie-bestellungen${teil ? '-' + teil : ''}.csv`;
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    toast(`${liste.length} ${liste.length === 1 ? 'Bestellung' : 'Bestellungen'} als Excel-Datei gespeichert`);
 }
 
 /* ---------- Bestellung von Hand erfassen (z. B. telefonisch oder im Laden) ----------
@@ -3389,6 +3651,7 @@ document.addEventListener('change', e => {
     const el = e.target;
     if (el.closest('#erfassen')) return erfassenAendern(el);
     if (el.dataset.ke) return kundeAendern(el);
+    if (el.dataset.archiv) { if (el.dataset.archiv === 'jahr') archivJahr = el.value; else archivMonat = el.value; return renderArchivListe(); }
     if (el.dataset.kn) return;
     if (el.dataset.bildNeu) return bildErsetzen(el.dataset.bildNeu, el.files[0]);
     if (el.dataset.feld && el.dataset.id) return aendereFeld(el.dataset.id, el.dataset.feld, el, !!el.closest('.reihe'));
@@ -3398,6 +3661,7 @@ document.addEventListener('change', e => {
 
 // Kunden-Konten (Admin): neues Konto, Benutzername folgt dem Namen, bis er von Hand geändert wird
 document.addEventListener('input', e => {
+    if (e.target.id === 'archivSuche') { archivSuche = e.target.value; return renderArchivListe(); }
     const f = e.target.dataset && e.target.dataset.kn;
     if (!f || rolle !== 'admin') return;
     kundeNeu[f] = e.target.value;
@@ -3428,6 +3692,11 @@ document.addEventListener('submit', async e => {
 });
 
 document.addEventListener('click', e => {
+    if (rolle === 'admin' && seite() === 'archiv') {
+        const auf = e.target.closest('[data-archiv-auf]');
+        if (auf) { archivOffen = archivOffen === auf.dataset.archivAuf ? null : auf.dataset.archivAuf; return renderArchivListe(); }
+        if (e.target.closest('[data-archiv-export]')) return archivExport();
+    }
     if (rolle === 'admin' && offen && e.target.closest('#edit') && editKlick(e)) return;
     if (rolle === 'admin') {
         const pz = e.target.closest('[data-pw-zeigen]');
