@@ -1,6 +1,14 @@
 {
   "v": 1,
   "konten": {
+    "rita": {
+      "v": 1,
+      "salt": "BlOTA6pajWUnfjfpKHXOSQ==",
+      "iter": 600000,
+      "iv": "9i5MEFq1lJgPKjbLxPXOEw==",
+      "data": "4lhltAy9SFn9hjo7md7Y4uBndB7NvlssH30AClRKIlclCMMw/aPqBTadkhFEOscCxvEj7Kk9c1AXwfW/1xuAU5fTT5SjlQnbk1AeGtbIlyFsLCJFqWOWV2T8uwbGEd7Ak/AGf5gGOZJYr6VdqH991Rdxr31E7OD5RBpJcJobeNM6098+RXNGCT5tDzvYVOYIDUi0FIq4ykBwVlkUu/bjKGexAw0gbcIK1XnWoWtXopCtHKG2tBcrFcmq2ogVna8TlqPp9OxzmFIjWU1G7qN9arzmICgzqx3hPndVOoK8AVp/IUlM5fWFxPlkC5Cb72fzns2Km1CScGRhv98k4itHFHvVy5k3s3eFIwhm3DQry9SVMj23AlYLXBfm31JiolWMik94zJgkI4wfdOwnXgMRf4WiGOSCia7ZikNPuyfyKfm1ZRKVR9RK/o9jJMGaJ8IoCCibQ5zw/9F04WPqC6jNY3xavdYPtNaHdPJJNzmdxOwG7FYWwyl3okxnA+rVHHnfqqg8aAwXp5ayPPtjhJlLqna8cWz+tn80zMKoi6zSP8bVdeCZ8/7uivnSGGEdutUNUqJ8j9rHdpTPTTTg+P3VW8drMEIFVjgMAVIBtzdsIpM=",
+      "mac": "4AVjj//4547Agrcs6VLJO7fe/NXw1DSOcJUxI6ZtWFI="
+    },
     "gabi": {
       "v": 1,
       "salt": "gCn/uEJup0wAlEk7vh01lw==",
