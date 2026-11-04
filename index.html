@@ -780,6 +780,50 @@ body.ist-admin [data-sort] { -webkit-touch-callout: none; }
 .pick__name { font-size: var(--font-size-sm); font-weight: 500; color: var(--color-text-primary); }
 .pick__box { position: relative; }
 .pick__head { position: sticky; top: calc(-1 * var(--space-1)); z-index: 1; margin: calc(-1 * var(--space-1)) calc(-1 * var(--space-1)) 0; background: var(--color-background); border-bottom: 1px solid var(--color-surface); padding: var(--space-2) var(--space-4); font-size: var(--font-size-xs); letter-spacing: .08em; text-transform: uppercase; color: var(--color-text-muted); }
+.pick__kopf { position: sticky; top: calc(-1 * var(--space-1)); z-index: 1; margin: calc(-1 * var(--space-1)) calc(-1 * var(--space-1)) var(--space-1); background: var(--color-background); border-bottom: 1px solid var(--color-surface); }
+.pick__kopf .pick__head { position: static; margin: 0; border-bottom: 0; }
+.pick__suche { display: flex; align-items: center; gap: var(--space-2); height: 2.75rem; padding: 0 var(--space-4); color: var(--color-text-muted); cursor: text; }
+.pick__suche svg { flex: none; width: 1rem; height: 1rem; }
+.pick__suche input { flex: 1; min-width: 0; height: 100%; border: 0; padding: 0; background: none; font: inherit; color: var(--color-text-primary); outline: none; appearance: none; -webkit-appearance: none; }
+.pick__suche input::placeholder { color: var(--color-text-muted); }
+.pick__nichts { padding: var(--space-3) var(--space-4); font-size: var(--font-size-sm); color: var(--color-text-secondary); }
+.pick__list li[hidden] { display: none; }
+.such { position: relative; }
+.feldx .such .such__feld { width: 100%; padding-right: 2.25rem; }
+.such__pfeil { position: absolute; top: 50%; translate: 0 -50%; right: var(--space-3); height: 1rem; width: 1rem; color: var(--color-text-muted); pointer-events: none; }
+.such--dot > .dot { position: absolute; left: var(--space-3); top: 50%; translate: 0 -50%; width: 1rem; height: 1rem; pointer-events: none; }
+.feldx .such--dot .such__feld { padding-left: 2.25rem; }
+.such__liste { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + .25rem); min-width: 15rem; max-height: 16rem; overflow: auto; padding: var(--space-1); border-radius: var(--radius-md); background: var(--color-background); border: 1px solid var(--color-border); box-shadow: var(--shadow-lg); list-style: none; }
+.such__opt { display: flex; align-items: center; gap: var(--space-2); width: 100%; padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); text-align: left; font-size: var(--font-size-sm); }
+.such__opt:hover, .such__opt.is-aktiv { background: var(--color-surface-secondary); }
+.such__opt > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.such__opt small { font-size: var(--font-size-xs); color: var(--color-text-muted); white-space: nowrap; }
+.such__leer { padding: var(--space-3); font-size: var(--font-size-sm); color: var(--color-text-secondary); }
+.swatch { position: relative; }
+.swatch__weg { position: absolute; top: var(--space-2); right: var(--space-2); display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; color: var(--color-text-muted); }
+.swatch__weg svg { width: 1rem; height: 1rem; }
+.swatch__weg:hover { background: rgba(182, 77, 77, .12); color: var(--color-danger); }
+.swatch.is-aus { background: transparent; border: 1px dashed var(--color-border); }
+.swatch.is-aus .dot { opacity: .55; }
+.page__part--aus { margin-top: var(--space-10); }
+.hero__gruss { margin-bottom: var(--space-3); font-size: var(--font-size-xl); letter-spacing: -.01em; }
+.hero__gruss[hidden] { display: none; }
+.schritte { display: grid; grid-template-columns: repeat(4, 1fr); list-style: none; padding: 0 var(--space-6) var(--space-5); font-size: var(--font-size-xs); color: var(--color-text-muted); }
+.schritte li { position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--space-2); text-align: center; }
+.schritte li + li::before { content: ""; position: absolute; top: .75rem; right: 50%; width: 100%; height: 2px; background: var(--color-border); }
+.schritte li.is-fertig + li::before, .schritte li.is-fertig + li.is-jetzt::before { background: var(--color-accent); }
+.schritte i { position: relative; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--color-surface-tertiary); color: var(--color-text-inverse); }
+.schritte i svg { width: .85rem; height: .85rem; stroke-width: 2.5; }
+.schritte .is-fertig i { background: var(--color-accent); }
+.schritte .is-jetzt i { background: var(--color-primary); box-shadow: 0 0 0 4px rgba(106, 75, 59, .16); }
+.schritte .is-jetzt { color: var(--color-text-primary); font-weight: 500; }
+.meine .bestellung__notiz-kunde { margin-bottom: var(--space-5); }
+.lager-rahmen { position: fixed; left: 0; right: 0; bottom: 0; z-index: 4; background: var(--color-background); }
+.lager-rahmen[hidden] { display: none; }
+.lager-rahmen iframe { display: block; width: 100%; height: 100%; border: 0; }
+body.auf-lager { overflow: hidden; }
+body.auf-lager .hero__content, body.auf-lager .footer { display: none; }
+body.auf-lager .hero { padding-bottom: var(--space-3); min-height: 0; }
 .pick__head b { font-weight: 600; color: var(--color-text-primary); letter-spacing: 0; text-transform: none; font-size: var(--font-size-sm); }
 .pick__btn, .pick__opt { display: flex; align-items: center; gap: var(--space-3); width: 100%; text-align: left; }
 .pick__btn { height: 3rem; padding: 0 var(--space-4); border-radius: var(--radius-sm); border: 1px solid var(--color-border); background: var(--color-background); transition: border-color var(--transition-fast); }
@@ -879,7 +923,8 @@ body.ist-admin [data-sort] { -webkit-touch-callout: none; }
     .sheet__body { padding: var(--space-6) var(--space-5); }
     .sheet__name { font-size: var(--font-size-xl); }
     .toast { bottom: max(var(--space-5), env(safe-area-inset-bottom)); }
-    .tabs { gap: var(--space-5); }
+    .tabs { gap: var(--space-5); overflow-x: auto; scrollbar-width: none; padding-bottom: .25rem; -webkit-overflow-scrolling: touch; }
+    .tabs::-webkit-scrollbar { display: none; }
     .card__fav { right: var(--space-2); top: var(--space-2); width: 2rem; height: 2rem; }
     .card__mw { right: calc(var(--space-2) + 2.4rem); }
     .page { padding: var(--space-5) var(--space-4); }
@@ -1002,12 +1047,15 @@ body.ist-admin [data-sort] { -webkit-touch-callout: none; }
         <a href="#" data-tab="modelle">Modelle</a>
         <a href="#farben" data-tab="farben">Farben</a>
         <a href="#pflege" data-tab="pflege">Pflege &amp; Infos</a>
+        <a href="#meine" data-tab="meine" id="meineTab" hidden>Bestellungen</a>
         <a href="#bestellungen" data-tab="bestellungen" data-nur-admin hidden>Bestellungen<span class="tabs__n" id="bestellAnzahl" hidden></span></a>
         <a href="#kunden" data-tab="kunden" data-nur-admin hidden>Kunden</a>
         <a href="#archiv" data-tab="archiv" data-nur-admin hidden>Archiv</a>
+        <a href="#lager" data-tab="lager" data-nur-admin hidden>Lager</a>
     </nav>
     <div class="container hero__content">
         <div>
+            <p class="hero__gruss" id="heroGruss" hidden></p>
             <p class="label hero__label" id="heroLabel">Modell-Galerie</p>
             <h1 class="hero__title" id="heroTitle">Deko aus dem<br>Drucker.</h1>
         </div>
@@ -1022,6 +1070,8 @@ body.ist-admin [data-sort] { -webkit-touch-callout: none; }
     <section class="panel page" data-page="bestellungen" id="pageBestell" aria-label="Bestellungen" hidden></section>
     <section class="panel page" data-page="kunden" id="pageKunden" aria-label="Kunden" hidden></section>
     <section class="panel page" data-page="archiv" id="pageArchiv" aria-label="Archiv" hidden></section>
+    <section class="panel page" data-page="meine" id="pageMeine" aria-label="Deine Bestellungen" hidden></section>
+    <section class="lager-rahmen" data-page="lager" id="pageLager" aria-label="Filament-Lager" hidden></section>
     <section class="panel" data-page="modelle" aria-label="Filter">
         <div class="panel__top">
             <button type="button" class="filter-btn" id="filterBtn" aria-expanded="false" aria-controls="filterBox">
@@ -1199,6 +1249,7 @@ function schaufensterAus(g, bildShas) {
         saisonen: g.saisonen.liste,
         saisonFarben: g.saisonen.farben,
         anlaesse: g.anlaesse.liste,
+        farbenAus: Object.keys(g.farbenAus || {}).filter(id => g.farbenAus[id].aus),
         modelle: g.modelle.map(m => ({
             id: m.id, name: m.name, kat: m.kat, saison: m.saison, anlass: m.anlass,
             ...(m.pos != null ? { pos: m.pos } : {}),                   // Reihenfolge innerhalb der Kategorie, legt der Admin per Ziehen fest
@@ -1251,6 +1302,7 @@ function normiere(g) {
         bestellstatus: g.bestellstatus || {},   // Nummer -> { status, notiz, updated }
         manuell: g.manuell || {},               // von Hand erfasste Bestellungen: Nummer -> Bestellung mit updated
         kunden: g.kunden || {},                 // Konten: id -> { id, name, benutzer, passwort, schluessel, eintrag, zv, updated, geloescht }
+        farbenAus: g.farbenAus || {},           // Farben aus dem Verkauf genommen: Lager-id -> { aus, updated }
     };
 }
 
@@ -1373,6 +1425,7 @@ function merge(a, b) {
         bestellstatus: mischeStatus(a.bestellstatus, b.bestellstatus),
         manuell: mischeStatus(a.manuell, b.manuell),
         kunden: mischeStatus(a.kunden, b.kunden),
+        farbenAus: mischeStatus(a.farbenAus, b.farbenAus),
     };
 }
 // Status und Notiz der Bestellungen: pro Bestellung gewinnt die jüngere Änderung
@@ -1421,6 +1474,8 @@ async function syncAdmin() {
         await holeWunschlisten();
         if (seite() === 'kunden' && !document.activeElement?.closest('#pageKunden')) { renderKunden(); renderStats(); }
     } catch (err) { console.warn('Kunden-Konten', err); }
+    // Status der Bestellungen für die Kunden
+    try { await kundenstandAbgleich(); } catch (err) { console.warn('Kundenstand', err); }
     return aktualisiereSchaufenster();
 }
 
@@ -1469,6 +1524,7 @@ async function syncKunde() {
     if (!r.daten) { schaufenster = { modelle: [] }; sha.schaufenster = null; neuZeichnen(); return false; }
     if (r.sha !== sha.schaufenster) { sha.schaufenster = r.sha; schaufenster = r.daten; schreibeCache(); neuZeichnen(); }
     try { await syncWunsch(); } catch (err) { console.warn('Merkliste nicht abgeglichen', err); }
+    try { await syncMeine(); } catch (err) { console.warn('Bestellungen nicht abgeglichen', err); }
     return false;
 }
 
@@ -1914,6 +1970,8 @@ function renderStats() {
     const s = seite();
     const stats = s === 'farben' ? (farbListe().length ? [[farbListe().filter(f => f.verfuegbar).length, 'Verfügbar'], [farbListe().filter(f => !f.verfuegbar).length, 'Bald wieder da']] : [])
         : s === 'pflege' ? [['PLA', 'Aus Maisstärke']]
+        : s === 'lager' ? []
+        : s === 'meine' ? (l => l.length ? [[l.filter(b => b.status !== 'bezahlt').length, 'Offen'], [l.length, 'Gesamt']] : [])(meineBestellungen())
         : s === 'bestellungen' ? (bestellungen ? STATUS.map(x => [sichtbareBestellungen().filter(b => (statusVon(b.nummer).status || 'neu') === x.id).length, x.name]) : [])
         : s === 'kunden' ? [[aktiveKunden().length, 'Konten'], [aktiveKunden().reduce((n, k) => n + ((wunschlisten[k.id] || {}).ids || []).length, 0), 'Gemerkt'], [sichtbareBestellungen().filter(b => b.konto).length, 'Bestellungen']]
         : s === 'archiv' ? (archiv.geladen ? (z => [[z.length, 'Bestellungen'], [z.reduce((n, b) => n + b.positionen.reduce((s2, p) => s2 + p.menge, 0), 0), 'Stück'], [euro(z.reduce((s2, b) => s2 + b.summe, 0)), 'Summe']])(archivAlle().filter(zaehlt)) : [])
@@ -1936,13 +1994,45 @@ const SEITEN = {
     farben: { titel: 'Unsere<br>Farben.', label: 'Farbauswahl' },
     pflege: { titel: 'Pflege &amp;<br>Infos.', label: 'Gut zu wissen' },
     warenkorb: { titel: 'Dein<br>Warenkorb.', label: 'Bestellanfrage' },
+    meine: { titel: 'Deine<br>Bestellungen.', label: 'Bestellungen' },
+    lager: { titel: 'Das<br>Regal.', label: 'Filament-Lager', admin: true },
     bestellungen: { titel: 'Eingegangene<br>Bestellungen.', label: 'Bestellungen', admin: true },
     kunden: { titel: 'Deine<br>Kunden.', label: 'Kunden-Konten', admin: true },
     archiv: { titel: 'Alle<br>Bestellungen.', label: 'Archiv', admin: true },
 };
 const seite = () => { const s = location.hash.slice(1); return SEITEN[s] && (!SEITEN[s].admin || rolle === 'admin') ? s : 'modelle'; };
 
-const farbListe = () => (farben && farben.farben) || [];
+const alleFarben = () => (farben && farben.farben) || [];
+// Farben, die der Admin aus dem Verkauf genommen hat, bleiben im Lager, sind hier aber nicht wählbar
+const farbeAus = id => rolle === 'admin' ? !!(galerie && galerie.farbenAus[id] && galerie.farbenAus[id].aus) : !!(schaufenster && (schaufenster.farbenAus || []).includes(id));
+const farbListe = () => alleFarben().filter(f => !farbeAus(f.id));
+function farbeSetzen(id, aus) {
+    galerie.farbenAus[id] = { aus, updated: Date.now() };
+    speichern();
+    renderFarben();
+    renderStats();
+}
+// Für die Suche: klein, ohne Akzente, „ü“ und „ue“ gleich
+const suchText = s => String(s || '').toLowerCase().replace(/ß/g, 'ss').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/([aou])e/g, '$1');
+const suchWorte = q => suchText(q).split(/\s+/).filter(Boolean);
+const passtZu = (text, worte) => worte.every(w => text.includes(w));
+// Viele Farben heißen englisch („Blue Grey“): Der Farbton macht sie auch mit „blau“ auffindbar
+function farbWorte(hex) {
+    return String(hex).split(',').map(h => {
+        const n = parseInt(h.replace('#', '').slice(0, 6), 16), r = (n >> 16 & 255) / 255, g = (n >> 8 & 255) / 255, b = (n & 255) / 255;
+        const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min, l = (max + min) / 2, s = d ? d / (1 - Math.abs(2 * l - 1)) : 0;
+        if (s < .12 || d < .06) return l > .85 ? 'weiss' : l < .2 ? 'schwarz' : 'grau';
+        const t = (max === r ? ((g - b) / d + 6) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4) * 60;
+        if (t < 15 || t >= 345) return l > .7 ? 'rosa pink' : 'rot';
+        if (t < 50) return l < .5 ? 'braun' : l > .8 ? 'beige weiss' : s < .6 ? 'beige braun' : 'orange gold';
+        if (t < 70) return 'gelb gold';
+        if (t < 165) return 'grun';
+        if (t < 195) return 'turkis';
+        if (t < 250) return 'blau';
+        return t < 300 ? 'lila' : 'rosa pink';
+    }).join(' ');
+}
+const farbSuche = f => suchText(`${f.name} ${material(f)}`) + ' ' + farbWorte(f.hex);
 // Mehrfarbige Rollen haben mehrere Hex-Codes („#a,#b“), wie im Filament-Lager
 function farbHintergrund(hex) {
     const teile = String(hex).split(',');
@@ -1957,13 +2047,17 @@ function renderFarben() {
     const liste = farbListe();
     const da = liste.filter(f => f.verfuegbar), leer = liste.filter(f => !f.verfuegbar);
     const swatch = (f, i) => `<div class="swatch${f.verfuegbar ? '' : ' is-empty'}" style="animation-delay:${Math.min(i, 16) * 25}ms">
+        ${isAdmin() ? `<button type="button" class="swatch__weg" data-farbe-aus="${esc(f.id)}" aria-label="${esc(f.name)} aus dem Verkauf nehmen" title="Aus dem Verkauf nehmen"><svg class="icon"><use href="#i-x"/></svg></button>` : ''}
         ${dotHtml(f.hex)}<b>${esc(f.name)}</b>${material(f) ? `<small>${esc(material(f))}</small>` : ''}
         ${f.verfuegbar ? '' : '<p class="swatch__note">Momentan leer – für Nachschub ist gesorgt</p>'}</div>`;
+    const aus = isAdmin() ? alleFarben().filter(f => farbeAus(f.id)) : [];
     $('pageFarben').innerHTML = `
-        <p class="page__intro">In diesen Farben drucke ich deine Modelle. Die Liste kommt direkt aus meinem Filament-Regal und ist immer aktuell. Beim Modell suchst du dir die Farbe einfach aus.</p>
-        ${!farben ? '<div class="loading">Farben werden geladen …</div>' : !liste.length ? '<div class="empty">Die Farbliste wird gerade eingerichtet. Schau bald wieder vorbei.</div>' : `
+        <p class="page__intro">${isAdmin() ? 'Das × nimmt eine Farbe aus dem Verkauf: Kunden sehen sie nicht mehr, im Lager bleibt sie. Neue Farben aus dem Lager sind automatisch im Verkauf.'
+            : 'In diesen Farben drucke ich deine Modelle. Die Liste kommt direkt aus meinem Filament-Regal und ist immer aktuell. Beim Modell suchst du dir die Farbe einfach aus.'}</p>
+        ${!farben ?'<div class="loading">Farben werden geladen …</div>' : !liste.length ? '<div class="empty">Die Farbliste wird gerade eingerichtet. Schau bald wieder vorbei.</div>' : `
         <div class="page__part"><h2 class="page__head">Verfügbar<small>${da.length}</small></h2><div class="swatches">${da.map(swatch).join('')}</div></div>
-        ${leer.length ? `<div class="page__part"><h2 class="page__head">Bald wieder da<small>${leer.length}</small></h2><div class="swatches">${leer.map((f, i) => swatch(f, i + da.length)).join('')}</div></div>` : ''}`}`;
+        ${leer.length ? `<div class="page__part"><h2 class="page__head">Bald wieder da<small>${leer.length}</small></h2><div class="swatches">${leer.map((f, i) => swatch(f, i + da.length)).join('')}</div></div>` : ''}`}
+        ${aus.length ? `<div class="page__part page__part--aus"><h2 class="page__head">Nicht im Verkauf<small>${aus.length}</small></h2><div class="swatches">${aus.map(f => `<div class="swatch is-aus">${dotHtml(f.hex)}<b>${esc(f.name)}</b>${material(f) ? `<small>${esc(material(f))}</small>` : ''}<button type="button" class="reset" data-farbe-zurueck="${esc(f.id)}">Wieder verkaufen</button></div>`).join('')}</div></div>` : ''}`;
 }
 
 const INFOS = [
@@ -1973,8 +2067,7 @@ const INFOS = [
     { icon: 'vase', titel: 'Vasen sind nicht wasserdicht', text: [
         'Gedruckte Vasen bestehen aus feinen Schichten, durch die Wasser sickern kann. Ideal sind Trockenblumen, Gräser oder Kunstblumen.',
         'Für frische Blumen einfach ein Glas oder eine kleine Flasche hineinstellen.'] },
-    { icon: 'bulb', titel: 'Lampen brauchen eine E27-Glühbirne', text: [
-        'Die Lampen haben eine E27-Fassung, das ist das normale große Gewinde. Bitte nur LED-Glühbirnen verwenden, sie bleiben kühl. Warmweiß (etwa 2700 K) passt am schönsten zur Deko.',
+    { icon: 'bulb', titel: 'Teelichter nur mit LED', text: [
         'In Teelichthalter und Windlichter gehören nur LED-Teelichter.'] },
     { icon: 'flame', titel: 'Hitze verformt PLA', text: [
         'PLA wird schon ab etwa 55 °C weich. Echte Kerzen, pralle Sonne am Fensterbrett, die Heizung oder ein heißes Auto im Sommer können Behälter schmelzen oder verformen.'] },
@@ -1999,18 +2092,31 @@ function hinweise(m) {
     // nach Wörtern im Kategorienamen, damit Umbenennen („Vasen“ statt „Vasen & Töpfe“) die Hinweise nicht verliert
     const kat = m.kat || '';
     if (/teelicht|kerze|windlicht/i.test(m.name)) h.push(['flame', 'Nur LED-Teelichter verwenden, echte Flammen lassen PLA schmelzen.']);
-    else if (/lampe|licht|leuchte/i.test(kat)) h.push(['bulb', 'Benötigt eine E27-Glühbirne, bitte LED.']);
     if (/vase|topf|töpfe/i.test(kat)) h.push(['vase', 'Nicht wasserdicht, ideal für Trockenblumen.']);
     if (/vase|topf|töpfe|aufbewahrung/i.test(kat)) h.push(['wash', 'Nicht spülmaschinenfest, vor Hitze und praller Sonne schützen.']);
     return `<div class="hints">${h.map(([i, t]) => `<p><svg class="icon"><use href="#i-${i}"/></svg>${t}</p>`).join('')}
         <p><svg class="icon"><use href="#i-info"/></svg><a href="#pflege">Alle Pflegehinweise und Infos zu PLA</a></p></div>`;
 }
 
+// Anrede: Benutzername mit großem Anfangsbuchstaben. Der Admin sieht in der Kundenansicht seinen eigenen Namen.
+function anrede() {
+    const b = konto ? konto.benutzer : rolle === 'admin' && !isAdmin() ? 'patrick' : '';
+    return b ? b.charAt(0).toLocaleUpperCase('de') + b.slice(1) : '';
+}
+
 function renderSeite() {
     const s = seite();
     document.querySelectorAll('[data-page]').forEach(el => el.hidden = el.dataset.page !== s);
     document.querySelectorAll('[data-tab]').forEach(a => a.classList.toggle('is-active', a.dataset.tab === s));
+    const aktiverTab = document.querySelector('.tabs a.is-active'), tabs = document.querySelector('.tabs');
+    if (aktiverTab && tabs.scrollWidth > tabs.clientWidth) tabs.scrollLeft = aktiverTab.offsetLeft - (tabs.clientWidth - aktiverTab.offsetWidth) / 2;   // am Handy: aktiven Reiter in die Mitte
     $('heroTitle').innerHTML = SEITEN[s].titel;
+    const gruss = anrede();
+    $('heroGruss').hidden = !gruss;
+    $('heroGruss').textContent = gruss ? `Hallo ${gruss}!` : '';
+    document.body.classList.toggle('auf-lager', s === 'lager');
+    if (s === 'meine') renderMeine();
+    if (s === 'lager') renderLager();
     if (s === 'farben') renderFarben();
     if (s === 'pflege') renderPflege();
     if (s === 'warenkorb') renderKorb();
@@ -2018,6 +2124,8 @@ function renderSeite() {
     if (s === 'kunden') renderKunden();
     if (s === 'archiv') renderArchiv();
     document.querySelectorAll('[data-nur-admin]').forEach(el => el.hidden = rolle !== 'admin');
+    $('meineTab').hidden = isAdmin();
+    $('meineTab').textContent = rolle === 'admin' ? 'Kunden-Bestellungen' : 'Bestellungen';
     // Kunden: Merkliste und Warenkorb; im Admin-Bereich unnötig
     $('merkBtn').hidden = $('korbBtn').hidden = isAdmin();
 }
@@ -2197,9 +2305,10 @@ function renderKorb() {
         $('pageKorb').innerHTML = `<div class="korb-ok">
             <span class="korb-ok__icon"><svg class="icon"><use href="#i-check"/></svg></span>
             <h2>Anfrage gesendet</h2>
-            <p>Danke, ${esc(gesendet.name)}! Deine Anfrage <b>${esc(gesendet.nummer)}</b> ist angekommen. Ich melde mich bald bei dir.</p>
+            <p>Danke, ${esc(anrede() || gesendet.name)}! Deine Anfrage <b>${esc(gesendet.nummer)}</b> ist angekommen. Ich melde mich bald bei dir.</p>
             ${gesendet.vorschau ? '<p><small>Lokale Vorschau: Es wurde nichts verschickt.</small></p>' : ''}
-            <a class="btn btn--dark" href="#">Weiter stöbern</a></div>`;
+            <a class="btn btn--dark" href="#meine">Zu deinen Bestellungen</a>
+            <a class="reset" href="#">Weiter stöbern</a></div>`;
         return;
     }
     const liste = korb();
@@ -2308,6 +2417,7 @@ async function sendeAnfrage() {
         schreibListe(korbKey(), []);
         gesendet = { name, nummer, vorschau: !remote };
         renderKopf(); renderStats(); renderKorb();
+        syncMeine().catch(err => console.warn('Bestellungen nicht abgeglichen', err));
         window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err) {
         btn.disabled = false; btn.textContent = 'Anfrage an Patrick senden';
@@ -2396,9 +2506,10 @@ async function bestellungSpeichern(b) {
     // Kunden: eigener Bestell-Token. Admin in der Kundenansicht: der Admin-Token darf ebenfalls ins Bestell-Repo.
     const zug = remote.bestellung || (rolle === 'admin' ? { token: remote.token } : null);
     if (!zug || !bestellPublic) return false;
-    const inhalt = JSON.stringify(await verschluesseln(b));
+    // Kunde: dazu eine Kopie mit dem Schlüssel seines Kontos. Die Konto-Nummer im Dateinamen zeigt ihm, welche Dateien seine sind.
+    const inhalt = JSON.stringify({ ...(await verschluesseln(b)), ...(konto ? { kunde: await aesVer(konto.schluessel, b) } : {}) });
     try {
-        await gh(zug.repo || BESTELL_REPO, `bestellungen/${b.nummer}.json`, { method: 'PUT', token: zug.token, body: { message: `Bestellung ${b.nummer}`, content: b64encode(inhalt) } });
+        await gh(zug.repo || BESTELL_REPO, `bestellungen/${b.nummer}${konto ? '__' + konto.id : ''}.json`, { method: 'PUT', token: zug.token, body: { message: `Bestellung ${b.nummer}`, content: b64encode(inhalt) } });
     } catch (err) {
         if (err.status !== 422) throw err;   // 422: schon gespeichert (zweiter Versuch)
     }
@@ -2439,7 +2550,7 @@ async function holeBestellungen() {
 function mischeBestellungen() {
     bestellungen = [...repoBestellungen, ...Object.values((galerie && galerie.manuell) || {})];
     renderBestellAnzahl();
-    if (!remote && rolle === 'admin') archivAbgleich();
+    if (!remote && rolle === 'admin') { archivAbgleich(); kundenstandAbgleich(); }
 }
 
 const statusVon = nr => (galerie && galerie.bestellstatus[nr]) || {};
@@ -2492,13 +2603,14 @@ function renderBestellungen() {
 }
 
 // Positionen einer Bestellung (Bestellbereich und Archiv)
-function positionenHtml(b, modelleJetzt = modelle()) {
+function positionenHtml(b, modelleJetzt = modelle(), kunde = false) {
     return b.positionen.map(p => `
         <div class="pos">
             <div class="pos__bild bildrahmen">${modelleJetzt.some(m => m.id === p.id) ? `<img data-bild="${esc(p.id)}" alt="">` : ''}</div>
             <div>
                 <p class="pos__name">${p.menge} × ${esc(p.name)}</p>
-                <p class="pos__info">${p.kat ? esc(p.kat) : ''}${p.id ? ` · Nr. ${esc(p.id)}` : ''}${p.eigen ? ` · ${p.eigen.gramm} g · ${dauer(p.eigen.stunden)}` : ''}${p.option ? ` · ${esc(p.art)}: <b>${esc(p.option)}</b>` : ''}</p>
+                ${kunde ? (p.option ? `<p class="pos__info">${esc(p.art)}: <b>${esc(p.option)}</b></p>` : '')
+                    : `<p class="pos__info">${p.kat ? esc(p.kat) : ''}${p.id ? ` · Nr. ${esc(p.id)}` : ''}${p.eigen ? ` · ${p.eigen.gramm} g · ${dauer(p.eigen.stunden)}` : ''}${p.option ? ` · ${esc(p.art)}: <b>${esc(p.option)}</b>` : ''}</p>`}
                 ${p.teile.length ? `<p class="pos__info">${p.teile.map(t => `${t.teil ? esc(t.teil) + ': ' : ''}${t.farbe ? `${dotHtml(t.hex)}${esc(t.farbe)}${t.material ? ` (${esc(t.material)})` : ''}${t.leer ? ' – momentan leer' : ''}` : 'Farbe nach Absprache'}`).join(' · ')}</p>` : ''}
             </div>
             <div class="pos__preis">${euro(p.einzelpreis * p.menge)}${p.menge > 1 ? `<small>je ${euro(p.einzelpreis)}</small>` : ''}</div>
@@ -2510,7 +2622,7 @@ function bestellAendern(nr, aenderung) {
     speichern();
     renderBestellAnzahl();
     renderStats();
-    if (!remote) archivAbgleich();   // lokale Vorschau: sonst macht das der Abgleich mit GitHub
+    if (!remote) { archivAbgleich(); kundenstandAbgleich(); }   // lokale Vorschau: sonst macht das der Abgleich mit GitHub
 }
 // Löschen ohne Rückfrage: sofort weg, 5 Sekunden „Rückgängig“, danach wird die Datei entfernt
 function bestellLoeschen(nr) {
@@ -2534,6 +2646,119 @@ function bestellLoeschen(nr) {
         renderBestellungen();
     } });
 }
+
+/* ==========================================================
+   Bestellungen im Kundenbereich (Seite „Bestellungen“, #meine)
+   Der Admin schreibt bei jedem Abgleich kundenstand/<konto-id>.json ins Bestell-Repo: alle Bestellungen dieses Kontos mit Status,
+   verschlüsselt mit dem Schlüssel des Kontos (nur Kunde und Admin können es lesen). „Meine Notiz“, Material, Gramm und Druckzeit stehen nicht darin.
+   Eine frisch abgeschickte Bestellung kennt der Admin vielleicht noch nicht: Der Kunde liest dann seine Kopie aus bestellungen/<nummer>__<konto-id>.json.
+========================================================== */
+
+const KUNDEN_STATUS = { neu: 'Eingegangen', arbeit: 'In Arbeit', erledigt: 'Fertig', bezahlt: 'Bezahlt' };
+const VORSCHAU_STAND = 'bergliacht-galerie-kundenstand-vorschau';
+const meine = { liste: [], stand: null, sha: null, kopien: new Map(), geladen: false };
+const kundenstandBekannt = {};   // Admin: konto-id -> zuletzt geschriebener Text
+
+// Nur was der Kunde sehen soll. Die Notiz einer von Hand erfassten Bestellung ist Patricks eigene.
+const fuerKunde = b => ({
+    nummer: b.nummer, zeit: b.zeit, status: statusVon(b.nummer).status || 'neu', summe: b.summe,
+    ...(b.quelle !== 'manuell' && b.notiz ? { notiz: b.notiz } : {}),
+    positionen: b.positionen.map(p => ({ id: p.id, name: p.name, menge: p.menge, einzelpreis: p.einzelpreis,
+        ...(p.option ? { art: p.art, option: p.option } : {}), teile: p.teile.map(t => ({ teil: t.teil, farbe: t.farbe, hex: t.hex })) })),
+});
+function kundenstandAus(k) {
+    const eigene = (bestellungen || []).filter(b => b.konto === k.id);
+    return {
+        bestellungen: eigene.filter(b => !statusVon(b.nummer).geloescht).sort((a, b) => b.zeit - a.zeit).map(fuerKunde),
+        weg: eigene.filter(b => statusVon(b.nummer).geloescht).map(b => b.nummer),   // ausgeblendet, die Datei gibt es aber noch
+    };
+}
+// Admin: Stand je Konto schreiben, nur wenn er sich geändert hat
+async function kundenstandAbgleich() {
+    if (rolle !== 'admin' || !galerie || bestellRepoFehlt) return;
+    for (const k of aktiveKunden()) {
+        const stand = kundenstandAus(k), text = JSON.stringify(stand);
+        if (!remote) { try { localStorage.setItem(`${VORSCHAU_STAND}-${k.id}`, text); } catch (e) {} continue; }
+        if (kundenstandBekannt[k.id] === text) continue;
+        const pfad = `kundenstand/${k.id}.json`, r = await gh(BESTELL_REPO, pfad);
+        let fern = null;
+        if (r) { try { fern = JSON.stringify(await aesEnt(k.schluessel, JSON.parse(b64decode(r.content)))); } catch (e) {} }
+        if (fern !== text && (r || stand.bestellungen.length)) {
+            await gh(BESTELL_REPO, pfad, { method: 'PUT', body: { message: 'Stand der Bestellungen', content: b64encode(JSON.stringify(await aesVer(k.schluessel, stand))), ...(r ? { sha: r.sha } : {}) } });
+        }
+        kundenstandBekannt[k.id] = text;
+    }
+}
+// Kunde: Stand vom Admin plus eigene Kopien, die der Admin noch nicht kennt
+async function syncMeine() {
+    if (rolle !== 'kunde') return;
+    let kopien = [];
+    if (!remote) {
+        try { meine.stand = konto ? JSON.parse(localStorage.getItem(`${VORSCHAU_STAND}-${konto.id}`)) : null; } catch (e) { meine.stand = null; }
+        kopien = liesListe(VORSCHAU_BESTELLUNGEN).filter(b => konto ? b.konto === konto.id : !b.konto).map(b => ({ nummer: b.nummer, b }));
+    } else {
+        if (!konto || !remote.bestellung) return;
+        const repo = remote.bestellung.repo || BESTELL_REPO, token = remote.bestellung.token;
+        const [res, ordner] = await Promise.all([gh(repo, `kundenstand/${konto.id}.json`, { token }), gh(repo, 'bestellungen', { token })]);
+        if (res && res.sha !== meine.sha) { meine.stand = await aesEnt(konto.schluessel, JSON.parse(b64decode(res.content))); meine.sha = res.sha; }
+        const ende = `__${konto.id}.json`;
+        for (const f of (ordner || []).filter(x => x.name.endsWith(ende))) {
+            let b = meine.kopien.get(f.sha);
+            if (!b) {
+                try {
+                    const d = await gh(repo, f.path, { token });
+                    b = await aesEnt(konto.schluessel, JSON.parse(b64decode(d.content)).kunde);
+                    meine.kopien.set(f.sha, b);
+                } catch (e) { continue; }
+            }
+            kopien.push({ nummer: f.name.slice(0, -ende.length), b });
+        }
+    }
+    const stand = meine.stand || { bestellungen: [], weg: [] };
+    const bekannt = new Set([...stand.bestellungen.map(b => b.nummer), ...stand.weg]);
+    const liste = [...stand.bestellungen, ...kopien.filter(k => !bekannt.has(k.nummer)).map(k => fuerKunde(k.b))].sort((a, b) => b.zeit - a.zeit);
+    const neu = !meine.geladen || JSON.stringify(liste) !== JSON.stringify(meine.liste);
+    meine.liste = liste; meine.geladen = true;
+    if (neu && seite() === 'meine') { renderMeine(); renderStats(); }
+}
+// Admin in der Kundenansicht: seine Test-Bestellungen, damit er sieht, was Kunden sehen
+const meineBestellungen = () => rolle === 'admin' ? sichtbareBestellungen().filter(b => b.test).map(fuerKunde) : meine.liste;
+function renderMeine() {
+    const liste = meineBestellungen();
+    const schritte = Object.keys(KUNDEN_STATUS);
+    const datum = t => new Date(t).toLocaleDateString('de-AT', { dateStyle: 'medium' });
+    $('pageMeine').innerHTML = rolle === 'kunde' && !meine.geladen ? '<div class="loading">Bestellungen werden geladen …</div>'
+        : !liste.length ? `<div class="korb-leer"><h2>Du hast noch keine Bestellungen.</h2><p>Sobald du etwas anfragst, siehst du hier, wie weit es ist.</p><a class="btn btn--dark" href="#">Modelle ansehen</a></div>`
+        : `<div class="bestellungen">${liste.map(b => {
+            const jetzt = schritte.indexOf(b.status);
+            return `<article class="bestellung meine">
+                <div class="bestellung__kopf">
+                    <div>
+                        <p class="bestellung__nr">${esc(b.nummer)} · ${datum(b.zeit)}</p>
+                        <h3 class="bestellung__name">${esc(KUNDEN_STATUS[b.status] || KUNDEN_STATUS.neu)}</h3>
+                    </div>
+                    <div class="bestellung__summe"><strong>${euro(b.summe)}</strong><small>${b.positionen.reduce((n, p) => n + p.menge, 0)} Stück</small></div>
+                </div>
+                <ol class="schritte" aria-label="Fortschritt">${schritte.map((s, i) => `<li class="${i < jetzt ? 'is-fertig' : i === jetzt ? 'is-jetzt' : ''}"${i === jetzt ? ' aria-current="step"' : ''}><i>${i <= jetzt ? '<svg class="icon"><use href="#i-check"/></svg>' : ''}</i><span>${KUNDEN_STATUS[s]}</span></li>`).join('')}</ol>
+                <div class="bestellung__pos">${positionenHtml(b, modelle(), true)}</div>
+                ${b.notiz ? `<p class="bestellung__notiz-kunde"><b>Deine Notiz</b>${esc(b.notiz)}</p>` : ''}
+            </article>`;
+        }).join('')}</div>`;
+    ladeBilder($('pageMeine'));
+}
+
+/* ==========================================================
+   Filament-Lager als eigener Reiter (nur Admin)
+   Das echte Lager läuft in einem Rahmen ohne eigenen Kopf (?eingebettet=1), wird erst beim ersten Öffnen geladen und füllt den Platz unter dem Kopf.
+========================================================== */
+
+const LAGER_URL = (location.hostname === 'galerie.bergliacht.at' ? 'https://lager.bergliacht.at/' : 'http://localhost:5183/') + '?eingebettet=1';
+function lagerPlatz() { if (seite() === 'lager') $('pageLager').style.top = document.querySelector('.hero').getBoundingClientRect().bottom + 'px'; }
+function renderLager() {
+    if (!$('pageLager').firstChild) $('pageLager').innerHTML = `<iframe src="${LAGER_URL}" title="Filament-Lager"></iframe>`;
+    lagerPlatz();
+}
+window.addEventListener('resize', lagerPlatz);
 
 /* ==========================================================
    Archiv: jede Bestellung, für immer
@@ -2759,14 +2984,47 @@ function positionSetzen(p, id) {
     p.farben = m ? teileVon(m).map(t => naechsteFarbe(t.hex)) : [];
     p.preis = m ? optPreis(m, p.option) : 0;
 }
+/* Suchfeld mit Liste für Modell und Farben: antippen zeigt alles, tippen filtert, Pfeile und Enter gehen auch */
+const suchHtml = (art, attr, text, hex, platzhalter) => `<div class="such${hex ? ' such--dot' : ''}" data-such="${art}" ${attr}>${hex ? dotHtml(hex) : ''}
+    <input type="text" class="such__feld" value="${esc(text)}" data-text="${esc(text)}" placeholder="${platzhalter}" aria-label="${platzhalter}" role="combobox" aria-expanded="false" autocomplete="off" spellcheck="false">
+    <svg class="icon such__pfeil"><use href="#i-search"/></svg><ul class="such__liste" role="listbox" hidden></ul></div>`;
+function suchZeilen(box, q) {
+    const worte = suchWorte(q);
+    const zeilen = box.dataset.such === 'modell'
+        ? [{ wert: EIGEN, text: 'Eigenes Modell', klein: 'Druckzeit und Material selbst angeben', such: 'eigenes modell' },
+            ...modelle().slice().sort((a, b) => a.name.localeCompare(b.name, 'de')).map(m => ({ wert: m.id, text: m.name, klein: katName(m.kat), such: suchText(`${m.name} ${katName(m.kat)} ${m.id}`) }))]
+        : [{ wert: '', text: 'Farbe nach Absprache', klein: '', such: 'farbe nach absprache' },
+            ...farbListe().map(f => ({ wert: f.id, text: f.name, klein: (f.art || '') + (f.verfuegbar ? '' : ' (leer)'), hex: f.hex, such: farbSuche(f) }))];
+    const treffer = zeilen.filter(z => passtZu(z.such, worte));
+    box.querySelector('.such__liste').innerHTML = treffer.length
+        ? treffer.map((z, i) => `<li><button type="button" tabindex="-1" class="such__opt${i === 0 && worte.length ? ' is-aktiv' : ''}" role="option" data-wert="${esc(z.wert)}">${z.hex ? dotHtml(z.hex) : ''}<span>${esc(z.text)}</span>${z.klein ? `<small>${esc(z.klein)}</small>` : ''}</button></li>`).join('')
+        : '<li class="such__leer">Nichts gefunden</li>';
+}
+function suchAuf(feld, an) {
+    const box = feld.closest('.such'), liste = box.querySelector('.such__liste');
+    feld.setAttribute('aria-expanded', an);
+    liste.hidden = !an;
+    if (an) { suchZeilen(box, ''); feld.select(); liste.scrollTop = 0; liste.scrollIntoView({ block: 'nearest' }); }
+    else feld.value = feld.dataset.text;
+}
+function suchWaehlen(box, wert) {
+    const i = +box.dataset.i;
+    if (box.dataset.such === 'modell') return erfassenAendern({ dataset: { ePos: String(i), eFeld: 'id' }, value: wert });
+    erfassen.positionen[i].farben[+box.dataset.k] = wert;
+    erfassenZeichnen();
+}
+
 function erfassenHtml() {
     const alle = modelle();
-    const kats = [...new Set(alle.map(m => m.kat))];
     const summe = erfassen.positionen.reduce((s, p) => s + p.preis * p.menge, 0);
-    const farbAuswahl = (i, k, wert) => `<select data-e-farbe="${i}" data-teil="${k}"><option value="">Farbe nach Absprache</option>${farbListe().map(f => `<option value="${esc(f.id)}"${f.id === wert ? ' selected' : ''}>${esc(f.name)}${f.art ? ' · ' + esc(f.art) : ''}${f.verfuegbar ? '' : ' (leer)'}</option>`).join('')}</select>`;
+    const farbAuswahl = (i, k, wert) => {
+        const f = farbListe().find(x => x.id === wert);
+        return suchHtml('farbe', `data-i="${i}" data-k="${k}"`, f ? f.name : 'Farbe nach Absprache', f ? f.hex : '', 'Farbe suchen …');
+    };
     return `<div class="erfassen">
         <div class="erfassen__kopf"><h3>Bestellung erfassen</h3><button type="button" class="icon-btn" data-erfassen-zu aria-label="Abbrechen"><svg class="icon"><use href="#i-x"/></svg></button></div>
         <div class="edit__raster">
+            ${aktiveKunden().length ? `<label class="feldx"><span>Konto <em>optional</em></span><select data-e-feld="konto" title="Mit Konto sieht der Kunde diese Bestellung"><option value="">Kein Konto</option>${aktiveKunden().map(k => `<option value="${esc(k.id)}"${k.id === erfassen.konto ? ' selected' : ''}>${esc(k.name)} (${esc(k.benutzer)})</option>`).join('')}</select></label>` : ''}
             <label class="feldx"><span>Name</span><input type="text" value="${esc(erfassen.name)}" data-e-feld="name" autocomplete="off"></label>
             <label class="feldx"><span>Telefon <em>optional</em></span><input type="tel" value="${esc(erfassen.tel)}" data-e-feld="tel" autocomplete="off"></label>
         </div>
@@ -2776,7 +3034,7 @@ function erfassenHtml() {
             const sichtbar = m ? (() => { const o = ol && ol[p.option]; const idx = teileVon(m).map((t, k) => k); return o && o.teile ? idx.filter(k => o.teile.includes(k)) : idx; })() : [];
             return `<div class="erfassen__pos">
                 <div class="erfassen__zeile">
-                    <label class="feldx erfassen__modell"><span>Modell ${erfassen.positionen.length > 1 ? i + 1 : ''}</span><select data-e-pos="${i}" data-e-feld="id"><option value="">Modell wählen …</option><option value="${EIGEN}"${p.id === EIGEN ? ' selected' : ''}>Eigenes Modell (Druckzeit und Material selbst angeben)</option>${kats.map(k => `<optgroup label="${esc(katName(k))}">${alle.filter(x => x.kat === k).sort((a, b) => a.name.localeCompare(b.name, 'de')).map(x => `<option value="${esc(x.id)}"${x.id === p.id ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</optgroup>`).join('')}</select></label>
+                    <div class="feldx erfassen__modell"><span>Modell ${erfassen.positionen.length > 1 ? i + 1 : ''}</span>${suchHtml('modell', `data-i="${i}"`, p.id === EIGEN ? 'Eigenes Modell' : m ? m.name : '', '', 'Modell suchen …')}</div>
                     ${erfassen.positionen.length > 1 ? `<button type="button" class="mini-btn mini-btn--weg" data-e-weg="${i}" aria-label="Position entfernen"><svg class="icon"><use href="#i-x"/></svg></button>` : ''}
                 </div>
                 ${p.id === EIGEN ? `
@@ -2784,14 +3042,14 @@ function erfassenHtml() {
                 <div class="edit__raster">
                     <label class="feldx"><span>Druckzeit</span><span class="einheit"><input type="number" min="0" step="any" inputmode="decimal" value="${p.stunden}" data-e-pos="${i}" data-e-feld="stunden"><span>h</span></span></label>
                     <label class="feldx"><span>Material</span><span class="einheit"><input type="number" min="0" step="any" inputmode="decimal" value="${p.gramm}" data-e-pos="${i}" data-e-feld="gramm"><span>g</span></span></label>
-                    <label class="feldx"><span>Farbe</span>${farbAuswahl(i, 0, p.farben[0])}</label>
+                    <div class="feldx"><span>Farbe</span>${farbAuswahl(i, 0, p.farben[0])}</div>
                     <label class="feldx"><span>Menge</span><input type="number" min="1" step="1" value="${p.menge}" data-e-pos="${i}" data-e-feld="menge"></label>
                     <label class="feldx"><span>Preis je Stück</span><span class="einheit"><input type="number" min="0" step="0.5" value="${p.preis}" data-e-pos="${i}" data-e-feld="preis"><span>€</span></span></label>
                 </div>
                 <p class="edit__hinweis">${p.preisFest ? `Preis von Hand gesetzt. Nach der Formel wären es ${euro(eigenPreis(p))}.` : `Preis nach der Formel (${euro(galerie.preise.gramm)} je g + ${euro(galerie.preise.stunde)} je h, auf 50 Cent aufgerundet). Du kannst ihn ändern.`}</p>`
                 : m ? `<div class="edit__raster">
                     ${ol ? `<label class="feldx"><span>${esc(m.optionen.art)}</span><select data-e-pos="${i}" data-e-feld="option">${ol.map((o, k) => `<option value="${k}"${k === p.option ? ' selected' : ''}>${esc(o.name)}</option>`).join('')}</select></label>` : ''}
-                    ${sichtbar.map(k => `<label class="feldx"><span>${sichtbar.length > 1 ? esc(teileVon(m)[k].name) : 'Farbe'}</span>${farbAuswahl(i, k, p.farben[k])}</label>`).join('')}
+                    ${sichtbar.map(k => `<div class="feldx"><span>${sichtbar.length > 1 ? esc(teileVon(m)[k].name) : 'Farbe'}</span>${farbAuswahl(i, k, p.farben[k])}</div>`).join('')}
                     <label class="feldx"><span>Menge</span><input type="number" min="1" step="1" value="${p.menge}" data-e-pos="${i}" data-e-feld="menge"></label>
                     <label class="feldx"><span>Preis je Stück</span><span class="einheit"><input type="number" min="0" step="0.5" value="${p.preis}" data-e-pos="${i}" data-e-feld="preis"><span>€</span></span></label>
                 </div>` : ''}
@@ -2814,7 +3072,12 @@ function erfassenZeichnen() {
 function erfassenAendern(el) {
     const i = el.dataset.ePos, f = el.dataset.eFeld;
     if (el.dataset.eFarbe !== undefined) { erfassen.positionen[+el.dataset.eFarbe].farben[+el.dataset.teil] = el.value; return; }
-    if (i === undefined) { erfassen[f] = el.value; return; }
+    if (i === undefined) {
+        erfassen[f] = el.value;
+        // Konto gewählt: Name vom Konto übernehmen, solange noch keiner dasteht
+        if (f === 'konto' && el.value && !erfassen.name.trim()) { erfassen.name = galerie.kunden[el.value].name; erfassenZeichnen(); }
+        return;
+    }
     const p = erfassen.positionen[+i], m = modelle().find(x => x.id === (f === 'id' ? el.value : p.id));
     if (f === 'id') positionSetzen(p, el.value);
     else if (f === 'option') { p.option = +el.value; p.preis = optPreis(m, p.option); }
@@ -2849,7 +3112,8 @@ function erfassenSpeichern() {
             teile: sichtbar.map(k => { const f = farbListe().find(x => x.id === p.farben[k]); return { teil: sichtbar.length > 1 ? teileVon(m)[k].name : '', farbe: f ? f.name : '', material: f ? f.art || '' : '', hex: f ? f.hex : '', leer: !!(f && !f.verfuegbar) }; }),
         };
     });
-    galerie.manuell[nummer] = { nummer, zeit: Date.now(), name: e.name.trim(), tel: e.tel.trim(), notiz: e.notiz.trim(), positionen: pos, summe: pos.reduce((s, p) => s + p.einzelpreis * p.menge, 0), quelle: 'manuell', updated: Date.now() };
+    const kk = e.konto && galerie.kunden[e.konto];
+    galerie.manuell[nummer] = { nummer, zeit: Date.now(), name: e.name.trim(), tel: e.tel.trim(), notiz: e.notiz.trim(), ...(kk ? { konto: kk.id, benutzer: kk.benutzer } : {}), positionen: pos, summe: pos.reduce((s, p) => s + p.einzelpreis * p.menge, 0), quelle: 'manuell', updated: Date.now() };
     speichern();
     erfassen = null;
     bestellAnsicht = 'offen';
@@ -3211,9 +3475,13 @@ function renderPick(offenBei = -1) {
                     <svg class="icon"><use href="#i-chevron"/></svg>
                 </button>
                 <ul class="pick__list" data-pick-list="${i}" role="listbox" aria-label="Farbe${t.name ? ' für ' + esc(t.name) : ''}"${offenBei === i ? '' : ' hidden'}>
-                    ${t.name ? `<li class="pick__head">Farbe für <b>${esc(t.name)}</b></li>` : ''}
-                    ${liste.map(x => `<li><button type="button" class="pick__opt" role="option" data-teil="${i}" data-farbe="${esc(x.id)}" aria-selected="${x.id === wahl.farben[i]}"${x.verfuegbar ? '' : ' disabled'}>
+                    <li class="pick__kopf">
+                        ${t.name ? `<p class="pick__head">Farbe für <b>${esc(t.name)}</b></p>` : ''}
+                        <label class="pick__suche"><svg class="icon"><use href="#i-search"/></svg><input type="search" data-pick-suche placeholder="Farbe suchen …" aria-label="Farbe suchen" autocomplete="off" spellcheck="false" enterkeyhint="done"></label>
+                    </li>
+                    ${liste.map(x => `<li data-such-text="${esc(farbSuche(x))}"><button type="button" class="pick__opt" role="option" data-teil="${i}" data-farbe="${esc(x.id)}" aria-selected="${x.id === wahl.farben[i]}"${x.verfuegbar ? '' : ' disabled'}>
                         ${dotHtml(x.hex)}<span>${esc(x.name)}</span><small>${x.verfuegbar ? esc(material(x)) : 'momentan leer'}</small></button></li>`).join('')}
+                    <li class="pick__nichts" hidden>Keine passende Farbe gefunden.</li>
                 </ul>
             </div>
         </div>`;
@@ -3226,10 +3494,21 @@ function pickAuf(i, auf) {
         l.hidden = !an;
         document.querySelector(`[data-pick-btn="${l.dataset.pickList}"]`).setAttribute('aria-expanded', an);
         if (!an) return;
-        (l.querySelector('[aria-selected="true"]:not([disabled])') || l.querySelector('.pick__opt:not([disabled])'))?.focus();
+        const gewaehlt = l.querySelector('[aria-selected="true"]:not([disabled])') || l.querySelector('.pick__opt:not([disabled])');
+        // Am PC gleich lostippen, am Handy nicht: Dort würde die Tastatur die Liste verdecken
+        if (matchMedia('(hover: hover)').matches) { gewaehlt?.scrollIntoView({ block: 'nearest' }); l.querySelector('[data-pick-suche]').focus({ preventScroll: true }); }
+        else gewaehlt?.focus();
         l.scrollIntoView({ block: 'nearest' });   // ganze Liste im Modellfenster sichtbar machen
     });
 }
+function pickFiltern(l, q) {
+    const worte = suchWorte(q);
+    let treffer = 0;
+    l.querySelectorAll('[data-such-text]').forEach(z => { z.hidden = !passtZu(z.dataset.suchText, worte); if (!z.hidden) treffer++; });
+    l.querySelector('.pick__nichts').hidden = treffer > 0;
+    l.scrollTop = 0;
+}
+const pickOptionen = l => [...l.querySelectorAll('.pick__opt:not([disabled])')].filter(b => !b.closest('li').hidden);
 function rechnung() {
     if (!isAdmin() || !$('sheetCalc')) return;
     const m = galerie.modelle.find(x => x.id === offen);
@@ -3649,6 +3928,7 @@ $('darstellung').addEventListener('click', e => {
 document.addEventListener('change', e => {
     if (rolle !== 'admin') return;
     const el = e.target;
+    if (el.closest('.such')) return;
     if (el.closest('#erfassen')) return erfassenAendern(el);
     if (el.dataset.ke) return kundeAendern(el);
     if (el.dataset.archiv) { if (el.dataset.archiv === 'jahr') archivJahr = el.value; else archivMonat = el.value; return renderArchivListe(); }
@@ -3662,6 +3942,7 @@ document.addEventListener('change', e => {
 // Kunden-Konten (Admin): neues Konto, Benutzername folgt dem Namen, bis er von Hand geändert wird
 document.addEventListener('input', e => {
     if (e.target.id === 'archivSuche') { archivSuche = e.target.value; return renderArchivListe(); }
+    if (e.target.matches('.such__feld')) return suchZeilen(e.target.closest('.such'), e.target.value);
     const f = e.target.dataset && e.target.dataset.kn;
     if (!f || rolle !== 'admin') return;
     kundeNeu[f] = e.target.value;
@@ -3731,8 +4012,20 @@ document.addEventListener('click', e => {
     if (bs) { bestellAendern(bs.dataset.bestellStatus, { status: bs.dataset.s }); return renderBestellungen(); }
     const bw = e.target.closest('[data-bestell-weg]');
     if (bw) return bestellLoeschen(bw.dataset.bestellWeg);
+    // Farben aus dem Verkauf nehmen oder zurückholen
+    const fa = rolle === 'admin' && e.target.closest('[data-farbe-aus]');
+    if (fa) {
+        const id = fa.dataset.farbeAus, f = alleFarben().find(x => x.id === id);
+        farbeSetzen(id, true);
+        return toast(`${f ? f.name : 'Farbe'} ist nicht mehr im Verkauf`, { text: 'Rückgängig', fn: () => farbeSetzen(id, false) });
+    }
+    const fz = rolle === 'admin' && e.target.closest('[data-farbe-zurueck]');
+    if (fz) return farbeSetzen(fz.dataset.farbeZurueck, false);
+    // Suchfeld beim Erfassen: Treffer übernehmen
+    const so = e.target.closest('.such__opt');
+    if (so) return suchWaehlen(so.closest('.such'), so.dataset.wert);
     // Bestellung von Hand erfassen
-    if (e.target.closest('[data-erfassen]')) { erfassen = { name: '', tel: '', notiz: '', positionen: [neuePosition()] }; renderBestellungen(); $('erfassen').querySelector('[data-e-feld="name"]').focus(); return; }
+    if (e.target.closest('[data-erfassen]')) { erfassen = { konto: '', name: '', tel: '', notiz: '', positionen: [neuePosition()] }; renderBestellungen(); $('erfassen').querySelector('[data-e-feld="name"]').focus(); return; }
     if (e.target.closest('[data-erfassen-zu]')) { erfassen = null; return renderBestellungen(); }
     if (e.target.closest('[data-e-neu]')) { erfassen.positionen.push(neuePosition()); return erfassenZeichnen(); }
     const ew = e.target.closest('[data-e-weg]');
@@ -3788,11 +4081,32 @@ document.addEventListener('keydown', e => {
 // Pfeiltasten im Farbmenü
 $('sheet').addEventListener('keydown', e => {
     const l = offeneListe();
-    if (!l || !['ArrowDown', 'ArrowUp'].includes(e.key)) return;
+    if (!l) return;
+    // Enter im Suchfeld wählt den ersten Treffer
+    if (e.key === 'Enter' && e.target.matches('[data-pick-suche]')) { e.preventDefault(); pickOptionen(l)[0]?.click(); return; }
+    if (!['ArrowDown', 'ArrowUp'].includes(e.key)) return;
     e.preventDefault();
-    const opts = [...l.querySelectorAll('.pick__opt:not([disabled])')];
+    const opts = pickOptionen(l), feld = l.querySelector('[data-pick-suche]');
     const i = opts.indexOf(document.activeElement);
+    if (e.key === 'ArrowUp' && i === 0) return feld.focus();
     opts[(i + (e.key === 'ArrowDown' ? 1 : -1) + opts.length) % opts.length]?.focus();
+});
+$('sheet').addEventListener('input', e => { if (e.target.matches('[data-pick-suche]')) pickFiltern(e.target.closest('.pick__list'), e.target.value); });
+
+// Suchfelder beim Erfassen einer Bestellung (Modell und Farben)
+document.addEventListener('focusin', e => { if (e.target.matches('.such__feld')) suchAuf(e.target, true); });
+document.addEventListener('focusout', e => { if (e.target.matches('.such__feld')) suchAuf(e.target, false); });
+document.addEventListener('mousedown', e => { if (e.target.closest('.such__liste')) e.preventDefault(); });   // Fokus bleibt im Feld, auch beim Ziehen der Bildlaufleiste
+document.addEventListener('keydown', e => {
+    if (!e.target.matches('.such__feld')) return;
+    const box = e.target.closest('.such'), opts = [...box.querySelectorAll('.such__opt')], i = opts.findIndex(o => o.classList.contains('is-aktiv'));
+    if (e.key === 'Escape') { e.stopPropagation(); return e.target.blur(); }
+    if (e.key === 'Enter') { e.preventDefault(); if (opts[Math.max(i, 0)]) suchWaehlen(box, opts[Math.max(i, 0)].dataset.wert); return; }
+    if (!['ArrowDown', 'ArrowUp'].includes(e.key) || !opts.length) return;
+    e.preventDefault();
+    const neu = (i + (e.key === 'ArrowDown' ? 1 : -1) + opts.length) % opts.length;
+    opts.forEach((o, k) => o.classList.toggle('is-aktiv', k === neu));
+    opts[neu].scrollIntoView({ block: 'nearest' });
 });
 $('merkBtn').addEventListener('click', oeffneMerk);
 window.addEventListener('hashchange', () => {
@@ -3800,9 +4114,13 @@ window.addEventListener('hashchange', () => {
     if (!$('modal').hidden) schliessen();
     schliesseMerk();
     if (seite() !== 'warenkorb') gesendet = null;
+    const warImLager = document.body.classList.contains('auf-lager');
     renderSeite();
     renderStats();
     window.scrollTo(0, 0);
+    // Im Lager geänderte Farben gleich übernehmen; Kunden sehen auf „Bestellungen“ sofort den neuesten Stand
+    if (warImLager && seite() !== 'lager') sync();
+    if (seite() === 'meine') syncMeine().catch(err => console.warn('Bestellungen nicht abgeglichen', err));
 });
 // Merkliste oder Warenkorb in einem anderen Tab geändert
 window.addEventListener('storage', e => {
@@ -3926,6 +4244,7 @@ async function start(r, access) {
     started = true;
     try { filterAuf(localStorage.getItem('bergliacht-galerie-filter') === 'auf'); } catch (e) { filterAuf(false); }
     if (!remote && rolle === 'admin') { holeBestellungen(); holeKundenzugang(); holeWunschlisten(); }
+    if (!remote && rolle === 'kunde') syncMeine();
     $('lock').classList.add('is-leaving');
     document.body.classList.remove('is-locked');
     if (remote && !cached) {
