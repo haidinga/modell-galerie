@@ -292,6 +292,14 @@ svg.icon { width: 1.25rem; height: 1.25rem; flex: none; fill: none; stroke: curr
 .dims--missing { color: #9a7428; }
 .dims--missing svg { color: inherit; }
 .card__foot { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-3); margin-top: auto; padding-top: var(--space-2); }
+/* Tagesauswahl: erst nach dem Haken im Schaufenster */
+.pruefung { margin-bottom: var(--space-12); padding-bottom: var(--space-12); border-bottom: 1px solid var(--color-border); }
+.pruef-knoepfe { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); margin-top: var(--space-3); }
+.pruef-knoepfe button { display: flex; align-items: center; justify-content: center; height: 2.75rem; border-radius: var(--radius-full); border: 1px solid var(--color-border-strong); color: var(--color-text-primary); transition: background .2s, color .2s, border-color .2s; }
+.pruef-knoepfe button:hover { background: var(--color-surface-secondary); }
+.pruef-knoepfe [data-pruef-ja] { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-text-inverse); }
+.pruef-knoepfe [data-pruef-ja]:hover { background: var(--color-primary-dark); }
+.pruef-knoepfe svg { width: 1.25rem; height: 1.25rem; }
 .price { display: flex; flex-direction: column; }
 .price small { font-size: var(--font-size-xs); color: var(--color-text-muted); letter-spacing: .1em; text-transform: uppercase; }
 .price strong { font-size: var(--font-size-xl); font-weight: 400; letter-spacing: -.02em; line-height: 1.1; }
@@ -433,7 +441,7 @@ body.is-locked { overflow: hidden; }
 ========================================================== */
 
 .badge--set { background: var(--color-accent); color: var(--color-text-inverse); }
-.badge--neu { background: var(--color-warning); color: var(--color-text-inverse); }   /* vom Addon eingetragen, noch nicht angesehen */
+.badge--neu { background: var(--color-warning); color: var(--color-text-inverse); }   /* Tagesauswahl (neuBis, 7 Tage, Kunde + Admin) oder vom Addon eingetragen und noch nicht angesehen (neu, nur Admin) */
 .sheet__badges { display: flex; gap: var(--space-1); margin-bottom: var(--space-2); }
 
 .liste { display: flex; flex-direction: column; border-radius: var(--radius-lg); background: var(--color-surface-secondary); overflow: hidden; }
@@ -1090,6 +1098,7 @@ body.auf-lager .hero { padding-bottom: var(--space-3); min-height: 0; }
             </div>
         </div>
         <div class="filters" id="filterBox" hidden>
+            <div class="frow" id="fNeuZeile"><span class="label">Neu</span><div class="chips" id="fNeu"></div></div>
             <div class="frow"><span class="label">Kategorie</span><div class="chips" id="fKat"></div></div>
             <div class="frow"><span class="label">Saison</span><div class="chips" id="fSaison"></div></div>
             <div class="frow"><span class="label">Anlass</span><div class="chips" id="fAnlass"></div></div>
@@ -1099,6 +1108,7 @@ body.auf-lager .hero { padding-bottom: var(--space-3); min-height: 0; }
 </div>
 
 <main class="main" data-page="modelle">
+    <div class="container pruefung" id="pruefung" hidden></div>
     <div class="container" id="gallery"></div>
 </main>
 
@@ -1181,7 +1191,7 @@ let schaufenster = null;   // { modelle: [...] }
 let farben = null;         // { farben: [{ id, name, art, hex, verfuegbar }] }, schreibt das Filament-Lager
 let sha = { galerie: null, schaufenster: null, farben: null };
 let dirty = false, changes = 0, started = false;
-const filter = { kat: null, saison: null, anlass: null, druck: null, sort: 'kategorie' };
+const filter = { kat: null, saison: null, anlass: null, druck: null, neu: null, sort: 'kategorie' };
 
 const isAdmin = () => rolle === 'admin' && ansicht === 'admin';
 
@@ -1227,6 +1237,8 @@ function dauer(h) {
     return hh ? (mm ? `${hh} h ${mm} min` : `${hh} h`) : `${mm} min`;
 }
 const mwLink = m => `https://makerworld.com/de/models/${m.id}-${m.slug}`;
+// NEU: Tagesauswahl nach dem Haken (neuBis = Zeitpunkt in ms, Kunde + Admin). Admin zusätzlich: vom Addon eingetragen und noch nicht geöffnet (neu)
+const istNeu = m => m.neuBis > Date.now() || !!(isAdmin() && m.neu);
 // Kategorien, Saisonen, Anlässe: der Admin pflegt sie in galerie.json, Kunden bekommen die Listen über schaufenster.json
 const listeVon = key => { const g = GRUPPEN[key]; return (rolle === 'admin' ? galerie && galerie[g.feld].liste : schaufenster && schaufenster[g.feld]) || g.start; };
 const hat = (m, key, v) => key === 'kat' ? m.kat === v : (m[key] || []).includes(v);
@@ -1250,9 +1262,10 @@ function schaufensterAus(g, bildShas) {
         saisonFarben: g.saisonen.farben,
         anlaesse: g.anlaesse.liste,
         farbenAus: Object.keys(g.farbenAus || {}).filter(id => g.farbenAus[id].aus),
-        modelle: g.modelle.map(m => ({
+        modelle: g.modelle.filter(m => !m.pruefung).map(m => ({          // pruefung = Tagesauswahl, Patrick hat noch keinen Haken gesetzt
             id: m.id, name: m.name, kat: m.kat, saison: m.saison, anlass: m.anlass,
             ...(m.pos != null ? { pos: m.pos } : {}),                   // Reihenfolge innerhalb der Kategorie, legt der Admin per Ziehen fest
+            ...(m.neuBis > Date.now() ? { neuBis: m.neuBis } : {}),      // Abzeichen NEU, setzt die Tagesauswahl
             masse: m.masse, bild: (bildShas && bildShas[m.id]) || '', bildK: (bildShasK && bildShasK[m.id]) || '',
             ...(m.set ? { set: true } : {}),                            // Banner „Set“, vergibt der Admin
             ...(m.teile && m.teile.length ? { teile: m.teile } : {}),   // mehrfarbig: Teile mit Farbe aus dem Profil
@@ -1577,12 +1590,16 @@ const SORTS = [
     { id: 'zeit', name: 'Druckzeit', admin: true },
 ];
 
+// Alles außer der Tagesauswahl, die noch geprüft wird
+const freigegeben = () => modelle().filter(m => !m.pruefung);
+
 function gefiltert(ohne) {
-    return modelle().filter(m =>
+    return freigegeben().filter(m =>
         (ohne === 'kat' || !filter.kat || (filter.kat === OHNE ? !kategorien().includes(m.kat) : m.kat === filter.kat)) &&
         (ohne === 'saison' || !filter.saison || m.saison.includes(filter.saison)) &&
         (ohne === 'anlass' || !filter.anlass || m.anlass.includes(filter.anlass)) &&
-        (ohne === 'druck' || !isAdmin() || !filter.druck || DRUCK.find(d => d.id === filter.druck).test(m)));
+        (ohne === 'druck' || !isAdmin() || !filter.druck || DRUCK.find(d => d.id === filter.druck).test(m)) &&
+        (ohne === 'neu' || !filter.neu || istNeu(m)));
 }
 
 function chip(name, aktiv, anzahl, extra = '', attr = '') {
@@ -1609,9 +1626,13 @@ function renderFilter() {
         return `<button type="button" class="chip${filter.druck === d.id ? ' is-active' : ''}" data-v="${d.id}">${d.name} <small>${n}</small></button>`;
     }).join('') : '';
 
+    const anzahlNeu = gefiltert('neu').filter(istNeu).length;
+    $('fNeuZeile').hidden = !anzahlNeu && !filter.neu;
+    $('fNeu').innerHTML = chip('Alle', !filter.neu, null) + chip('NEU', !!filter.neu, anzahlNeu);
+
     if (!isAdmin() && SORTS.find(s => s.id === filter.sort).admin) filter.sort = 'kategorie';
     $('sort').innerHTML = SORTS.filter(s => !s.admin || isAdmin()).map(s => `<option value="${s.id}"${s.id === filter.sort ? ' selected' : ''}>${s.name}</option>`).join('');
-    const aktiv = [filter.kat, filter.saison, filter.anlass, isAdmin() && filter.druck].filter(Boolean).length;
+    const aktiv = [filter.kat, filter.saison, filter.anlass, filter.neu, isAdmin() && filter.druck].filter(Boolean).length;
     $('resetFilter').hidden = !aktiv;
     $('filterAnzahl').hidden = !aktiv;
     $('filterAnzahl').textContent = aktiv;
@@ -1858,7 +1879,7 @@ const alsListe = () => isAdmin() && darstellung === 'liste';
 
 function badgesHtml(m) {
     return [
-        isAdmin() && m.neu ? `<span class="badge badge--neu">Neu</span>` : '',
+        istNeu(m) ? `<span class="badge badge--neu">NEU</span>` : '',
         m.set ? `<span class="badge badge--set"><svg class="icon"><use href="#i-layers"/></svg>Set</span>` : '',
         isAdmin() && m.ams ? `<span class="badge badge--ams"><svg class="icon"><use href="#i-drop"/></svg>AMS</span>` : '',
         isAdmin() && m.platten > 1 ? `<span class="badge">${m.platten} Platten</span>` : '',
@@ -1920,11 +1941,23 @@ function karte(m, i) {
                 ${isAdmin() ? `<div class="meta">${dauer(m.stunden)}<br>${m.gramm} g</div>` : ''}
             </div>
             ${isAdmin() ? multHtml(m) : ''}
+            ${isAdmin() && m.pruefung ? `<div class="pruef-knoepfe"><button type="button" data-pruef-nein="${esc(m.id)}" aria-label="${esc(m.name)} löschen" title="Löschen"><svg class="icon"><use href="#i-x"/></svg></button><button type="button" data-pruef-ja="${esc(m.id)}" aria-label="${esc(m.name)} in die Galerie" title="In die Galerie"><svg class="icon"><use href="#i-check"/></svg></button></div>` : ''}
         </div>
     </article>`;
 }
 
+function renderPruefung() {
+    const liste = isAdmin() ? freigabeListe() : [];
+    $('pruefung').hidden = !liste.length;
+    if (!liste.length) { $('pruefung').innerHTML = ''; return; }
+    $('pruefung').innerHTML = `<div class="group__head"><h2 class="group__title">Zu prüfen</h2><span class="group__count">${liste.length}</span></div>
+        <div class="grid">${liste.map((m, i) => karte(m, i)).join('')}</div>`;
+    ladeBilder($('pruefung'));
+}
+const freigabeListe = () => modelle().filter(m => m.pruefung);
+
 function renderGalerie() {
+    renderPruefung();
     const liste = gefiltert();
     const byName = (a, b) => a.name.localeCompare(b.name, 'de');
     liste.sort({
@@ -1935,7 +1968,7 @@ function renderGalerie() {
         'kategorie': nachPlatz,   // Reihenfolge, die der Admin per Ziehen festlegt; sonst nach Name
     }[filter.sort]);
 
-    const gesamt = modelle().length;
+    const gesamt = freigegeben().length;
     $('count').innerHTML = `<strong>${liste.length}</strong> von ${gesamt} Modellen`;
     if (!gesamt) {
         $('gallery').innerHTML = `<div class="empty">${rolle === 'kunde' && remote ? 'Das Schaufenster wird gerade eingerichtet. Schau bald wieder vorbei.' : 'Noch keine Modelle.'}</div>`;
@@ -1965,7 +1998,7 @@ function renderGalerie() {
 }
 
 function renderStats() {
-    const liste = modelle();
+    const liste = freigegeben();
     const preise = liste.map(m => m.preis);
     const s = seite();
     const stats = s === 'farben' ? (farbListe().length ? [[farbListe().filter(f => f.verfuegbar).length, 'Verfügbar'], [farbListe().filter(f => !f.verfuegbar).length, 'Bald wieder da']] : [])
@@ -2992,7 +3025,7 @@ function suchZeilen(box, q) {
     const worte = suchWorte(q);
     const zeilen = box.dataset.such === 'modell'
         ? [{ wert: EIGEN, text: 'Eigenes Modell', klein: 'Druckzeit und Material selbst angeben', such: 'eigenes modell' },
-            ...modelle().slice().sort((a, b) => a.name.localeCompare(b.name, 'de')).map(m => ({ wert: m.id, text: m.name, klein: katName(m.kat), such: suchText(`${m.name} ${katName(m.kat)} ${m.id}`) }))]
+            ...freigegeben().sort((a, b) => a.name.localeCompare(b.name, 'de')).map(m => ({ wert: m.id, text: m.name, klein: katName(m.kat), such: suchText(`${m.name} ${katName(m.kat)} ${m.id}`) }))]
         : [{ wert: '', text: 'Farbe nach Absprache', klein: '', such: 'farbe nach absprache' },
             ...farbListe().map(f => ({ wert: f.id, text: f.name, klein: (f.art || '') + (f.verfuegbar ? '' : ' (leer)'), hex: f.hex, such: farbSuche(f) }))];
     const treffer = zeilen.filter(z => passtZu(z.such, worte));
@@ -3810,6 +3843,27 @@ function toast(text, aktion) {
     toastTimer = setTimeout(() => $('toast').classList.remove('is-visible'), aktion ? 5000 : 2600);
 }
 
+// Tagesauswahl: Haken = in die Galerie, NEU läuft ab jetzt 7 Tage. X löscht wie sonst auch (loeschen)
+const NEU_TAGE = 7;
+function freigeben(id) {
+    const m = roh(id);
+    if (!m) return;
+    delete m.pruefung;
+    m.neuBis = Date.now() + NEU_TAGE * 864e5;
+    m.updated = Date.now();
+    speichern();
+    render();
+    toast(`„${m.name}“ ist in der Galerie`, { text: 'Rückgängig', fn: () => {
+        const r = roh(id);
+        if (!r) return;
+        r.pruefung = true;
+        delete r.neuBis;
+        r.updated = Date.now();
+        speichern();
+        render();
+    } });
+}
+
 // Admin: Modell löschen, ohne Rückfrage; 5 Sekunden lang „Rückgängig“.
 // Bleibt 90 Tage in geloescht vermerkt, damit es auf allen Geräten verschwindet.
 function loeschen(id) {
@@ -3841,7 +3895,7 @@ $('seg').addEventListener('click', e => {
     render();
 });
 
-[['fKat', 'kat'], ['fSaison', 'saison'], ['fAnlass', 'anlass'], ['fDruck', 'druck']].forEach(([el, key]) => {
+[['fNeu', 'neu'], ['fKat', 'kat'], ['fSaison', 'saison'], ['fAnlass', 'anlass'], ['fDruck', 'druck']].forEach(([el, key]) => {
     $(el).addEventListener('click', e => {
         if (GRUPPEN[key] && pKlick(key, e)) return;
         const b = e.target.closest('.chip');
@@ -3908,8 +3962,13 @@ ziehbar($('sheet'), {
         geaendert(m, true);
     },
 });
+$('pruefung').addEventListener('click', e => {
+    const ja = e.target.closest('[data-pruef-ja]'), nein = e.target.closest('[data-pruef-nein]');
+    if (ja) freigeben(ja.dataset.pruefJa);
+    if (nein) loeschen(nein.dataset.pruefNein);
+});
 $('resetFilter').addEventListener('click', () => {
-    filter.kat = filter.saison = filter.anlass = filter.druck = null;
+    filter.kat = filter.saison = filter.anlass = filter.druck = filter.neu = null;
     renderFilter();
     renderGalerie();
 });
