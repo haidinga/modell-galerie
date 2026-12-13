@@ -445,7 +445,7 @@ body.is-locked { overflow: hidden; }
 .sheet__badges { display: flex; gap: var(--space-1); margin-bottom: var(--space-2); }
 
 .liste { display: flex; flex-direction: column; border-radius: var(--radius-lg); background: var(--color-surface-secondary); overflow: hidden; }
-.reihe { display: grid; grid-template-columns: 3.5rem minmax(0, 1.6fr) minmax(0, 1fr) 6rem 8.5rem 4.5rem 5rem; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-4); border-bottom: 1px solid rgba(59, 52, 45, .08); }
+.reihe { display: grid; grid-template-columns: 3.5rem minmax(0, 1.6fr) minmax(0, 1fr) 12.5rem 8.5rem 4.5rem 5rem; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-4); border-bottom: 1px solid rgba(59, 52, 45, .08); }
 .reihe:last-child { border-bottom: 0; }
 .reihe--kopf { padding-top: var(--space-3); padding-bottom: var(--space-3); font-size: var(--font-size-xs); letter-spacing: .1em; text-transform: uppercase; color: var(--color-text-muted); background: var(--color-surface); }
 .reihe__bild { position: relative; width: 3.5rem; aspect-ratio: 1; border-radius: var(--radius-sm); background: var(--color-surface); overflow: hidden; }
@@ -507,6 +507,33 @@ body.is-locked { overflow: hidden; }
 .o-griff { grid-area: griff; display: grid; place-items: center; height: 2.25rem; color: var(--color-text-muted); cursor: grab; touch-action: none; }
 .o-griff:hover { color: var(--color-text-primary); }
 .o-griff .icon { width: 1rem; height: 1rem; }
+
+/* Privat / Geschäftlich (Dezember 2026) */
+.reihe__preise { display: grid; grid-template-columns: 6rem 6rem; gap: var(--space-2); justify-content: end; }
+.reihe__preis { display: block; }
+.reihe__preise .preis-feld { width: 100%; }
+.reihe__cap { display: none; }
+.zeilen__zeile--opt { grid-template-areas: "griff name name name std weg" ". masse masse masse masse masse" ". g g h h h" ". p p pp pp pp"; }
+.zeilen__zeile--opt .o-pp { grid-area: pp; }
+.zeilen__zeile--opt .einheit input { padding-right: 2.6rem !important; }
+.price--zwei { gap: .1rem; }
+.price__zeile { display: flex; align-items: baseline; gap: var(--space-2); }
+.price__zeile em { font-style: normal; font-size: var(--font-size-xs); color: var(--color-text-muted); min-width: 4.6rem; }
+.price--zwei .price__zeile strong { font-size: var(--font-size-lg); }
+.sheet__price--zwei { display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: var(--space-3); row-gap: var(--space-2); }
+.sheet__price--zwei #sheetPriceP { font-size: var(--font-size-2xl); }
+.calc .calc__summe { color: var(--color-text-primary); font-weight: 500; }
+.calc .calc__summe + div { border-top: 1px dashed rgba(59, 52, 45, .18); margin-top: var(--space-1); padding-top: var(--space-1); }
+.aufschlag { display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--font-size-sm); color: var(--color-text-secondary); }
+.aufschlag input { width: 5rem; height: 2.125rem; padding: 0 var(--space-2); border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-background); font: inherit; font-variant-numeric: tabular-nums; text-align: right; }
+.aufschlag .einheit input { padding-right: 1.6rem !important; }
+.aufschlag[hidden], #artVorschau[hidden] { display: none; }
+.art-wahl { align-self: flex-start; }
+.feldx .art-wahl button { height: 2.125rem; }
+.art-marke { display: inline-block; margin-right: var(--space-2); padding: 0 var(--space-2); border-radius: var(--radius-full); font-size: var(--font-size-xs); font-weight: 500; line-height: 1.6; vertical-align: 1px; }
+.art-marke--privat { background: #F1DFD2; color: #7a4a2c; }
+.art-marke--geschaeftlich { background: var(--color-surface); color: var(--color-text-secondary); box-shadow: inset 0 0 0 1px var(--color-border); }
+.kunde__bearbeiten .feldx:has(.art-wahl) { grid-column: 1 / -1; }
 
 /* Ziehen zum Verschieben (Ovale, Modelle, Größen/Varianten) */
 .zieh-geist { position: fixed; z-index: 1000; margin: 0 !important; pointer-events: none; opacity: .92; box-shadow: var(--shadow-xl); rotate: 1.5deg; animation: none !important; }
@@ -624,7 +651,7 @@ body.ist-admin [data-sort] { -webkit-touch-callout: none; }
 .kunde-neu, .kunden-setup { display: flex; flex-direction: column; gap: var(--space-4); margin-bottom: var(--space-6); padding: var(--space-6); border-radius: var(--radius-lg); background: var(--color-surface-secondary); box-shadow: inset 4px 0 0 var(--color-accent); }
 .kunde-neu h3, .kunden-setup h3 { font-size: var(--font-size-lg); font-weight: 500; }
 .kunden-setup p { font-size: var(--font-size-sm); color: var(--color-text-secondary); max-width: 44rem; }
-.kunde-neu__felder { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: var(--space-3); align-items: end; }
+.kunde-neu__felder { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto auto; gap: var(--space-3); align-items: end; }
 .kunden-setup__zeile { display: flex; flex-wrap: wrap; gap: var(--space-3); }
 .kunden-setup__zeile input { flex: 1; min-width: 14rem; height: 2.75rem; padding: 0 var(--space-3); border-radius: var(--radius-sm); border: 1px solid var(--color-border); background: var(--color-background); }
 .kunden { display: grid; grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)); gap: var(--space-4); }
@@ -949,11 +976,13 @@ body.auf-lager .hero { padding-bottom: var(--space-3); min-height: 0; }
     .korb { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
     .summe { position: static; }
     .reihe--kopf { display: none; }
-    .reihe { grid-template-columns: 3.5rem minmax(0, 1fr) auto; grid-template-areas: "bild name auf" "bild kat preis" "mult mult set"; row-gap: var(--space-1); padding: var(--space-3) var(--space-4); }
+    .reihe { grid-template-columns: 3.5rem minmax(0, 1fr) auto; grid-template-areas: "bild name auf" "bild kat kat" "preise preise preise" "mult mult set"; row-gap: var(--space-1); padding: var(--space-3) var(--space-4); }
     .reihe__bild { grid-area: bild; align-self: start; }
     .reihe__name { grid-area: name; }
     .reihe__kat { grid-area: kat; }
-    .reihe__preis { grid-area: preis; }
+    .reihe__preise { grid-area: preise; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); justify-content: stretch; margin-top: var(--space-2); }
+    .reihe__preise .reihe__preis { text-align: left; }
+    .reihe__cap { display: block; margin-bottom: .2rem; font-size: var(--font-size-xs); color: var(--color-text-muted); }
     .reihe .mult { grid-area: mult; margin-top: var(--space-2); }
     .reihe__set { grid-area: set; justify-content: flex-end; align-items: center; gap: var(--space-2); margin-top: var(--space-2); }
     .reihe__set::before { content: "Set"; font-size: var(--font-size-xs); color: var(--color-text-muted); }
@@ -1088,6 +1117,8 @@ body.auf-lager .hero { padding-bottom: var(--space-3); min-height: 0; }
             <span class="count" id="count"></span>
             <div class="panel__right">
                 <button type="button" class="reset" id="resetFilter" hidden>Zurücksetzen</button>
+                <div id="artVorschau" hidden></div>
+                <label class="aufschlag" data-admin title="Privat-Preis = Geschäftspreis + Aufschlag, auf 50 Cent aufgerundet"><span>Privat</span><span class="einheit"><input type="number" min="0" step="5" inputmode="decimal" id="aufschlag" aria-label="Aufschlag für Privatkunden in Prozent"><span>%</span></span></label>
                 <div class="seg seg--hell" role="group" aria-label="Darstellung" id="darstellung" data-admin>
                     <button type="button" data-darstellung="karten" class="is-active">Karten</button>
                     <button type="button" data-darstellung="liste">Liste</button>
@@ -1210,7 +1241,16 @@ const formelPreis = (m, o = m) => Math.max(.5, roundUpToHalfEuro(grundpreis(o) *
 // Eigener Preis (preisFest), den der Admin von Hand setzt, geht vor die Formel
 const hatFestpreis = o => typeof o.preisFest === 'number' && isFinite(o.preisFest);
 const preisVon = (m, o = m) => hatFestpreis(o) ? o.preisFest : formelPreis(m, o);
-const festpreisIrgendwo = m => hatFestpreis(m) || ((m.optionen && m.optionen.liste) || []).some(hatFestpreis);
+
+/* Zwei Preisarten: Geschäftlich = Preis von oben (Formel oder eigener Preis).
+   Privat = Geschäftlich + Aufschlag in % (galerie.preise.privat), auf 50 Cent aufgerundet, oder ein eigener Privat-Preis (preisFestP). */
+const ARTEN = [{ id: 'privat', name: 'Privat' }, { id: 'geschaeftlich', name: 'Geschäftlich' }];
+const artName = a => a === 'privat' ? 'Privat' : 'Geschäftlich';
+const aufschlag = () => { const v = galerie && galerie.preise && galerie.preise.privat; return typeof v === 'number' && isFinite(v) ? v : 30; };
+const hatFestP = o => typeof o.preisFestP === 'number' && isFinite(o.preisFestP);
+const formelPrivat = (m, o = m) => Math.max(.5, roundUpToHalfEuro(preisVon(m, o) * (1 + aufschlag() / 100)));
+const privatVon = (m, o = m) => hatFestP(o) ? o.preisFestP : formelPrivat(m, o);
+const festpreisIrgendwo = m => [m, ...((m.optionen && m.optionen.liste) || [])].some(o => hatFestpreis(o) || hatFestP(o));
 
 /* Größen und Varianten: optionen = { art: 'Größe' | 'Variante', liste: [{ name, masse, gramm, stunden, teile, standard }] }
    Kunden bekommen pro Option nur Name, Maße, Teile und den fertigen Preis. */
@@ -1219,15 +1259,23 @@ const optionenVon = m => { const l = m && m.optionen && m.optionen.liste && m.op
 const standardOption = m => { const l = optionenVon(m); return l ? Math.max(0, l.findIndex(o => o.standard)) : 0; };
 function mitOptionen(m, kunde) {
     const l = optionenVon(m);
-    if (!l) return { preis: preisVon(m) };
+    if (!l) return { preis: preisVon(m), preisP: privatVon(m) };
     const liste = l.map(o => kunde
-        ? { name: o.name, ...(o.masse ? { masse: o.masse } : {}), ...(o.teile ? { teile: o.teile } : {}), ...(o.standard ? { standard: true } : {}), preis: preisVon(m, o) }
-        : { ...o, preis: preisVon(m, o) });
-    const preise = liste.map(o => o.preis);
-    return { optionen: { art: m.optionen.art, liste }, preis: Math.min(...preise), ab: Math.min(...preise) !== Math.max(...preise) };
+        ? { name: o.name, ...(o.masse ? { masse: o.masse } : {}), ...(o.teile ? { teile: o.teile } : {}), ...(o.standard ? { standard: true } : {}), preis: preisVon(m, o), preisP: privatVon(m, o) }
+        : { ...o, preis: preisVon(m, o), preisP: privatVon(m, o) });
+    const preise = liste.map(o => o.preis), preiseP = liste.map(o => o.preisP);
+    return { optionen: { art: m.optionen.art, liste }, preis: Math.min(...preise), ab: Math.min(...preise) !== Math.max(...preise),
+        preisP: Math.min(...preiseP), abP: Math.min(...preiseP) !== Math.max(...preiseP) };
 }
-// Preis einer Option (Index) bzw. einer Warenkorb-Zeile (Optionsname)
-const optPreis = (m, i) => optionenVon(m) ? optionenVon(m)[i].preis : m.preis;
+// Kunden: preis ist der Preis ihrer Art (Privat-Konten bekommen preisP). Ältere schaufenster.json ohne preisP: der eine Preis
+function fuerArt(liste, art) {
+    if (art !== 'privat') return liste;
+    const p = o => o.preisP != null ? o.preisP : o.preis;
+    return liste.map(m => ({ ...m, preis: p(m), ...(m.preisP != null ? { ab: !!m.abP } : {}),
+        ...(m.optionen ? { optionen: { ...m.optionen, liste: m.optionen.liste.map(o => ({ ...o, preis: p(o) })) } } : {}) }));
+}
+// Preis einer Option (Index) bzw. einer Warenkorb-Zeile (Optionsname); art = 'privat' nimmt beim Admin den Privat-Preis
+const optPreis = (m, i, art) => { const o = optionenVon(m) ? optionenVon(m)[i] : m; return art === 'privat' && o.preisP != null ? o.preisP : o.preis; };
 const optIndex = (m, name) => { const l = optionenVon(m); if (!l) return 0; const i = l.findIndex(o => o.name === name); return i < 0 ? standardOption(m) : i; };
 
 const euro = v => v.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
@@ -1278,10 +1326,13 @@ function schaufensterAus(g, bildShas) {
 function modelle() {
     if (rolle === 'admin') {
         if (ansicht === 'admin') return galerie.modelle.map(m => ({ ...m, ...mitOptionen(m, false) }));
-        return schaufensterAus(galerie, bildShas).modelle;
+        return fuerArt(schaufensterAus(galerie, bildShas).modelle, vorschauArt);
     }
-    return schaufenster ? schaufenster.modelle : [];
+    return schaufenster ? fuerArt(schaufenster.modelle, kundenArt()) : [];
 }
+// Art des angemeldeten Kunden; Konten ohne Angabe (vor Dezember 2026 angelegt) sind geschäftlich
+const kundenArt = () => konto && konto.art === 'privat' ? 'privat' : 'geschaeftlich';
+let vorschauArt = 'privat';   // Admin in der Kundenansicht: welche Preise er sieht
 
 /* ==========================================================
    Zwischenspeicher im Browser
@@ -1306,7 +1357,7 @@ function normiere(g) {
     const liste = (feld, start, werte) => g[feld] && Array.isArray(g[feld].liste) ? g[feld] : { liste: [...new Set([...start, ...werte.filter(Boolean)])], updated: 0 };
     return {
         version: 1,
-        preise: { stunde: .2, gramm: .02, ...(g.preise || {}) },
+        preise: { stunde: .2, gramm: .02, privat: 30, ...(g.preise || {}) },   // privat = Aufschlag in % auf den Geschäftspreis
         modelle: ms,
         kategorien: liste('kategorien', KATEGORIEN, ms.map(m => m.kat)),
         saisonen: { farben: {}, ...liste('saisonen', SAISONEN.map(s => s.id), ms.flatMap(m => m.saison || [])) },   // farben: Saison -> Hex
@@ -1431,7 +1482,7 @@ function merge(a, b) {
     for (const m of [...a.modelle, ...b.modelle]) { const o = neu.get(m.id); if (!o || (m.updated || 0) > (o.updated || 0)) neu.set(m.id, m); }
     return {
         version: 1,
-        preise: b.preise || a.preise,
+        preise: !b.preise ? a.preise : !a.preise ? b.preise : (a.preise.updated || 0) > (b.preise.updated || 0) ? a.preise : b.preise,
         modelle: [...neu.values()].filter(m => !(geloescht[m.id] >= (m.updated || 0))),
         ...Object.fromEntries(['kategorien', 'saisonen', 'anlaesse'].map(f => [f, (b[f].updated || 0) > (a[f].updated || 0) ? b[f] : a[f]])),
         geloescht,
@@ -1638,6 +1689,20 @@ function renderFilter() {
     $('filterAnzahl').textContent = aktiv;
     document.querySelectorAll('[data-admin]').forEach(el => el.hidden = !isAdmin());
     document.querySelectorAll('[data-darstellung]').forEach(b => b.classList.toggle('is-active', b.dataset.darstellung === darstellung));
+    // Admin: Aufschlag für Privat; in der Kundenansicht wählt er, welche Preise er sieht
+    if (isAdmin() && document.activeElement !== $('aufschlag')) $('aufschlag').value = aufschlag();
+    const vorschau = rolle === 'admin' && ansicht === 'kunde';
+    $('artVorschau').hidden = !vorschau;
+    $('artVorschau').innerHTML = vorschau ? artWahlHtml(vorschauArt, 'data-vorschau-art title="Preise wie für diese Kunden"') : '';
+}
+// Aufschlag in % für Privatkunden ändern: alle Privat-Preise nach Formel ändern sich mit
+function aufschlagSetzen(wert) {
+    const v = Math.round(zahl(wert) * 10) / 10;
+    if (v === aufschlag()) return;
+    galerie.preise = { ...galerie.preise, privat: v, updated: Date.now() };
+    speichern();
+    render();
+    toast(`Privat-Preise jetzt Geschäftspreis +${v.toLocaleString('de-DE')} %`);
 }
 
 /* ---------- Admin: Kategorien, Saisonen und Anlässe direkt in der Filterleiste pflegen ----------
@@ -1891,8 +1956,7 @@ function reihe(m) {
         <button type="button" class="reihe__bild bildrahmen" data-open="${esc(m.id)}" aria-label="${esc(m.name)} bearbeiten"><img data-bild="${esc(m.id)}" alt="" loading="lazy"></button>
         <input type="text" class="reihe__name" value="${esc(m.name)}" data-feld="name" data-id="${esc(m.id)}" aria-label="Name">
         <select class="reihe__kat" data-feld="kat" data-id="${esc(m.id)}" aria-label="Kategorie">${katOptionen(m.kat)}</select>
-        ${optionenVon(m) ? `<span class="reihe__preis">${m.ab ? 'ab ' : ''}${euro(m.preis)}</span>`
-            : `<label class="reihe__preis einheit preis-feld" title="Eigener Preis. Leer = Formel (${euro(formelPreis(m))})"><input type="number" min="0" step="0.5" inputmode="decimal" value="${hatFestpreis(m) ? m.preisFest : ''}" placeholder="${formelPreis(m).toLocaleString('de-DE', { minimumFractionDigits: 2 })}" data-feld="preisFest" data-id="${esc(m.id)}" aria-label="Preis"><span>€</span></label>`}
+        <div class="reihe__preise">${reihePreise(m)}</div>
         ${multHtml(m)}
         <span class="reihe__set"><input type="checkbox" class="schalter" data-feld="set" data-id="${esc(m.id)}"${m.set ? ' checked' : ''} aria-label="Set"></span>
         <span class="reihe__knoepfe">
@@ -1901,7 +1965,16 @@ function reihe(m) {
         </span>
     </div>`;
 }
-const listenKopf = `<div class="reihe reihe--kopf"><span></span><span>Name</span><span>Kategorie</span><span style="text-align:right">Preis</span><span>Multiplikator</span><span style="text-align:center">Set</span><span></span></div>`;
+// Listenansicht: Geschäftlich und Privat nebeneinander. Leeres Feld = Formel (grau), Betrag = eigener Preis.
+// Mit Größen/Varianten nur der „ab“-Preis, ändern im Modellfenster.
+const zahlText = v => v.toLocaleString('de-DE', { minimumFractionDigits: 2 });
+function reihePreise(m) {
+    if (optionenVon(m)) return `<span class="reihe__preis" data-art-preis="g"><small class="reihe__cap">Geschäftlich</small>${m.ab ? 'ab ' : ''}${euro(m.preis)}</span>
+        <span class="reihe__preis" data-art-preis="p"><small class="reihe__cap">Privat</small>${m.abP ? 'ab ' : ''}${euro(m.preisP)}</span>`;
+    return `<label class="reihe__preis" title="Geschäftlich: eigener Preis. Leer = Formel (${euro(formelPreis(m))})"><small class="reihe__cap">Geschäftlich</small><span class="einheit preis-feld"><input type="number" min="0" step="0.5" inputmode="decimal" value="${hatFestpreis(m) ? m.preisFest : ''}" placeholder="${zahlText(formelPreis(m))}" data-feld="preisFest" data-id="${esc(m.id)}" aria-label="Preis geschäftlich"><span>€</span></span></label>
+        <label class="reihe__preis" title="Privat: eigener Preis. Leer = Geschäftspreis +${aufschlag().toLocaleString('de-DE')} % (${euro(formelPrivat(m))})"><small class="reihe__cap">Privat</small><span class="einheit preis-feld"><input type="number" min="0" step="0.5" inputmode="decimal" value="${hatFestP(m) ? m.preisFestP : ''}" placeholder="${zahlText(formelPrivat(m))}" data-feld="preisFestP" data-id="${esc(m.id)}" aria-label="Preis privat"><span>€</span></span></label>`;
+}
+const listenKopf = `<div class="reihe reihe--kopf"><span></span><span>Name</span><span>Kategorie</span><span class="reihe__preise"><span style="text-align:right">Geschäftl.</span><span style="text-align:right">Privat</span></span><span>Multiplikator</span><span style="text-align:center">Set</span><span></span></div>`;
 
 // Kunden sehen fehlende Maße nicht, im Admin-Bereich fällt die Lücke auf
 function masseHtml(m) {
@@ -1937,7 +2010,12 @@ function karte(m, i) {
             <h3 class="card__name">${esc(m.name)}</h3>
             ${isAdmin() ? masseHtml(m) : ''}
             <div class="card__foot">
-                <div class="price"><small>${isAdmin() && optionenVon(m) ? `${optionenVon(m).length} ${m.optionen.art === 'Größe' ? 'Größen' : 'Varianten'}` : 'Preis'}${isAdmin() && festpreisIrgendwo(m) ? ' · <b>eigener</b>' : ''}</small><strong>${m.ab ? 'ab ' : ''}${euro(m.preis)}</strong></div>
+                ${isAdmin() ? `<div class="price price--zwei">
+                    <small>${optionenVon(m) ? `${optionenVon(m).length} ${m.optionen.art === 'Größe' ? 'Größen' : 'Varianten'}` : 'Preis'}${festpreisIrgendwo(m) ? ' · <b>eigener</b>' : ''}</small>
+                    <span class="price__zeile"><em>Geschäftl.</em><strong>${m.ab ? 'ab ' : ''}${euro(m.preis)}</strong></span>
+                    <span class="price__zeile"><em>Privat</em><strong>${m.abP ? 'ab ' : ''}${euro(m.preisP)}</strong></span>
+                </div>`
+                : `<div class="price"><small>Preis</small><strong>${m.ab ? 'ab ' : ''}${euro(m.preis)}</strong></div>`}
                 ${isAdmin() ? `<div class="meta">${dauer(m.stunden)}<br>${m.gramm} g</div>` : ''}
             </div>
             ${isAdmin() ? multHtml(m) : ''}
@@ -2409,7 +2487,7 @@ function bestellText(name, tel, notiz, nummer, liste) {
     }).join('\n\n');
     return ['BESTELLANFRAGE · MODELL-GALERIE', strich, '',
         `Nummer: ${nummer}`, `Datum: ${new Date().toLocaleString('de-AT', { dateStyle: 'medium', timeStyle: 'short' })}`, '',
-        `Name: ${name}`, ...(konto ? [`Konto: ${konto.benutzer}`] : []), ...(tel ? [`Telefon: ${tel}`] : []), '', strich, 'MODELLE', strich, '', zeilen, '', strich,
+        `Name: ${name}`, ...(konto ? [`Konto: ${konto.benutzer} (${artName(kundenArt())})`] : []), ...(tel ? [`Telefon: ${tel}`] : []), '', strich, 'MODELLE', strich, '', zeilen, '', strich,
         `Gesamt: ${euro(summe)}`, strich, '', 'NOTIZ', '', notiz || 'Keine Notiz angegeben.'].join('\n');
 }
 
@@ -3008,14 +3086,30 @@ let erfassen = null;   // { name, tel, notiz, positionen: [{ id, option, farben:
 // Eigenes Modell (nicht in der Galerie): Bezeichnung, Gramm und Stunden von Hand, Preis nach der Formel (×1) und änderbar
 const EIGEN = '_eigen';
 const neuePosition = () => ({ id: '', option: 0, farben: [], menge: 1, preis: 0, bezeichnung: '', gramm: 0, stunden: 0, preisFest: false });
-const eigenPreis = p => Math.max(.5, roundUpToHalfEuro(p.gramm * galerie.preise.gramm + p.stunden * galerie.preise.stunde));
+// Eigenes Modell: Formel ×1, bei Privat zusätzlich der Aufschlag
+const eigenPreis = p => {
+    const g = Math.max(.5, roundUpToHalfEuro(p.gramm * galerie.preise.gramm + p.stunden * galerie.preise.stunde));
+    return erfassen && erfassen.art === 'privat' ? Math.max(.5, roundUpToHalfEuro(g * (1 + aufschlag() / 100))) : g;
+};
 function positionSetzen(p, id) {
     const m = modelle().find(x => x.id === id);
     p.id = id;
     if (id === EIGEN) { p.farben = [naechsteFarbe('')]; p.preisFest = false; p.preis = eigenPreis(p); return; }
     p.option = m ? standardOption(m) : 0;
     p.farben = m ? teileVon(m).map(t => naechsteFarbe(t.hex)) : [];
-    p.preis = m ? optPreis(m, p.option) : 0;
+    p.preis = m ? optPreis(m, p.option, erfassen.art) : 0;
+}
+// Preise beim Erfassen: Privat oder Geschäftlich (folgt dem gewählten Konto). Von Hand gesetzte Preise eigener Modelle bleiben
+function erfassenArt(art) {
+    if (!erfassen || erfassen.art === art) return;
+    erfassen.art = art;
+    const alle = modelle();
+    erfassen.positionen.forEach(p => {
+        if (p.id === EIGEN) { if (!p.preisFest) p.preis = eigenPreis(p); return; }
+        const m = alle.find(x => x.id === p.id);
+        if (m) p.preis = optPreis(m, p.option, art);
+    });
+    erfassenZeichnen();
 }
 /* Suchfeld mit Liste für Modell und Farben: antippen zeigt alles, tippen filtert, Pfeile und Enter gehen auch */
 const suchHtml = (art, attr, text, hex, platzhalter) => `<div class="such${hex ? ' such--dot' : ''}" data-such="${art}" ${attr}>${hex ? dotHtml(hex) : ''}
@@ -3060,6 +3154,7 @@ function erfassenHtml() {
             ${aktiveKunden().length ? `<label class="feldx"><span>Konto <em>optional</em></span><select data-e-feld="konto" title="Mit Konto sieht der Kunde diese Bestellung"><option value="">Kein Konto</option>${aktiveKunden().map(k => `<option value="${esc(k.id)}"${k.id === erfassen.konto ? ' selected' : ''}>${esc(k.name)} (${esc(k.benutzer)})</option>`).join('')}</select></label>` : ''}
             <label class="feldx"><span>Name</span><input type="text" value="${esc(erfassen.name)}" data-e-feld="name" autocomplete="off"></label>
             <label class="feldx"><span>Telefon <em>optional</em></span><input type="tel" value="${esc(erfassen.tel)}" data-e-feld="tel" autocomplete="off"></label>
+            <div class="feldx"><span>Preise</span>${artWahlHtml(erfassen.art, 'data-e-art')}</div>
         </div>
         ${erfassen.positionen.map((p, i) => {
             const m = alle.find(x => x.id === p.id);
@@ -3079,7 +3174,7 @@ function erfassenHtml() {
                     <label class="feldx"><span>Menge</span><input type="number" min="1" step="1" value="${p.menge}" data-e-pos="${i}" data-e-feld="menge"></label>
                     <label class="feldx"><span>Preis je Stück</span><span class="einheit"><input type="number" min="0" step="0.5" value="${p.preis}" data-e-pos="${i}" data-e-feld="preis"><span>€</span></span></label>
                 </div>
-                <p class="edit__hinweis">${p.preisFest ? `Preis von Hand gesetzt. Nach der Formel wären es ${euro(eigenPreis(p))}.` : `Preis nach der Formel (${euro(galerie.preise.gramm)} je g + ${euro(galerie.preise.stunde)} je h, auf 50 Cent aufgerundet). Du kannst ihn ändern.`}</p>`
+                <p class="edit__hinweis">${p.preisFest ? `Preis von Hand gesetzt. Nach der Formel wären es ${euro(eigenPreis(p))}.` : `Preis nach der Formel (${euro(galerie.preise.gramm)} je g + ${euro(galerie.preise.stunde)} je h${erfassen.art === 'privat' ? `, privat +${aufschlag().toLocaleString('de-DE')} %` : ''}, auf 50 Cent aufgerundet). Du kannst ihn ändern.`}</p>`
                 : m ? `<div class="edit__raster">
                     ${ol ? `<label class="feldx"><span>${esc(m.optionen.art)}</span><select data-e-pos="${i}" data-e-feld="option">${ol.map((o, k) => `<option value="${k}"${k === p.option ? ' selected' : ''}>${esc(o.name)}</option>`).join('')}</select></label>` : ''}
                     ${sichtbar.map(k => `<div class="feldx"><span>${sichtbar.length > 1 ? esc(teileVon(m)[k].name) : 'Farbe'}</span>${farbAuswahl(i, k, p.farben[k])}</div>`).join('')}
@@ -3108,12 +3203,17 @@ function erfassenAendern(el) {
     if (i === undefined) {
         erfassen[f] = el.value;
         // Konto gewählt: Name vom Konto übernehmen, solange noch keiner dasteht
-        if (f === 'konto' && el.value && !erfassen.name.trim()) { erfassen.name = galerie.kunden[el.value].name; erfassenZeichnen(); }
+        if (f === 'konto' && el.value) {
+            const k = galerie.kunden[el.value];
+            if (!erfassen.name.trim()) erfassen.name = k.name;
+            if (erfassen.art !== (k.art === 'privat' ? 'privat' : 'geschaeftlich')) return erfassenArt(k.art === 'privat' ? 'privat' : 'geschaeftlich');
+            erfassenZeichnen();
+        }
         return;
     }
     const p = erfassen.positionen[+i], m = modelle().find(x => x.id === (f === 'id' ? el.value : p.id));
     if (f === 'id') positionSetzen(p, el.value);
-    else if (f === 'option') { p.option = +el.value; p.preis = optPreis(m, p.option); }
+    else if (f === 'option') { p.option = +el.value; p.preis = optPreis(m, p.option, erfassen.art); }
     else if (f === 'menge') p.menge = Math.max(1, Math.round(zahl(el.value)) || 1);
     else if (f === 'preis') { p.preis = zahl(el.value); if (p.id === EIGEN) p.preisFest = true; }
     else if (f === 'bezeichnung') { p.bezeichnung = el.value.trim(); return; }
@@ -3146,7 +3246,7 @@ function erfassenSpeichern() {
         };
     });
     const kk = e.konto && galerie.kunden[e.konto];
-    galerie.manuell[nummer] = { nummer, zeit: Date.now(), name: e.name.trim(), tel: e.tel.trim(), notiz: e.notiz.trim(), ...(kk ? { konto: kk.id, benutzer: kk.benutzer } : {}), positionen: pos, summe: pos.reduce((s, p) => s + p.einzelpreis * p.menge, 0), quelle: 'manuell', updated: Date.now() };
+    galerie.manuell[nummer] = { nummer, zeit: Date.now(), name: e.name.trim(), tel: e.tel.trim(), notiz: e.notiz.trim(), art: e.art, ...(kk ? { konto: kk.id, benutzer: kk.benutzer } : {}), positionen: pos, summe: pos.reduce((s, p) => s + p.einzelpreis * p.menge, 0), quelle: 'manuell', updated: Date.now() };
     speichern();
     erfassen = null;
     bestellAnsicht = 'offen';
@@ -3167,7 +3267,7 @@ function erfassenSpeichern() {
 let kundenzugang = null, kundenzugangGeladen = false;
 let kontenText = null, kontenFehler = '', kontenLaeuft = null;
 const wunschlisten = {};          // konto-id -> { sha, ids }
-let kundeNeu = { name: '', benutzer: '', passwort: '', vonHand: false };
+let kundeNeu = { name: '', benutzer: '', passwort: '', art: '', vonHand: false };
 let kundeBearbeiten = null;       // id des Kontos, das gerade bearbeitet wird
 const pwSichtbar = new Set();
 const aktiveKunden = () => Object.values((galerie && galerie.kunden) || {}).filter(k => !k.geloescht).sort((a, b) => a.name.localeCompare(b.name, 'de'));
@@ -3212,7 +3312,8 @@ async function aktualisiereKonten() {
     let neu = false;
     for (const k of aktiveKunden()) {
         if (k.eintrag && k.zv === zv) continue;
-        k.eintrag = await neuerEintrag(k.passwort, { ...kundenzugang, konto: { id: k.id, name: k.name, benutzer: k.benutzer, schluessel: k.schluessel } });
+        // Gleiches Passwort (Eintrag noch da): gleiches Salz, damit „angemeldet bleiben“ auf den Geräten des Kunden weiter gilt
+        k.eintrag = await neuerEintrag(k.passwort, { ...kundenzugang, konto: { id: k.id, name: k.name, benutzer: k.benutzer, schluessel: k.schluessel, art: k.art === 'privat' ? 'privat' : 'geschaeftlich' } }, k.eintrag && k.eintrag.salt);
         k.zv = zv; k.updated = Date.now(); neu = true;
     }
     if (neu) speichern();
@@ -3260,7 +3361,7 @@ function kundeHtml(k) {
             <span class="kunde__avatar" aria-hidden="true">${esc(initialen(k.name))}</span>
             <div class="kunde__wer">
                 <h3>${esc(k.name)}</h3>
-                <p>Benutzername <b>${esc(k.benutzer)}</b> · Passwort <button type="button" class="kunde__pw" data-pw-zeigen="${esc(k.id)}" title="${zeigen ? 'Verbergen' : 'Anzeigen'}">${zeigen ? esc(k.passwort) : '••••••'}</button></p>
+                <p><span class="art-marke art-marke--${k.art === 'privat' ? 'privat' : 'geschaeftlich'}">${artName(k.art)}</span> Benutzername <b>${esc(k.benutzer)}</b> · Passwort <button type="button" class="kunde__pw" data-pw-zeigen="${esc(k.id)}" title="${zeigen ? 'Verbergen' : 'Anzeigen'}">${zeigen ? esc(k.passwort) : '••••••'}</button></p>
             </div>
             <button type="button" class="icon-btn" data-kunde-bearbeiten="${esc(k.id)}" aria-label="${esc(k.name)} bearbeiten" title="Bearbeiten"><svg class="icon"><use href="#i-edit"/></svg></button>
             <button type="button" class="icon-btn reihe__weg" data-kunde-weg="${esc(k.id)}" aria-label="Konto von ${esc(k.name)} entfernen" title="Entfernen"><svg class="icon"><use href="#i-trash"/></svg></button>
@@ -3269,6 +3370,7 @@ function kundeHtml(k) {
             <label class="feldx"><span>Name</span><input type="text" value="${esc(k.name)}" data-ke="name" data-id="${esc(k.id)}"></label>
             <label class="feldx"><span>Benutzername</span><input type="text" value="${esc(k.benutzer)}" data-ke="benutzer" data-id="${esc(k.id)}" autocapitalize="off" spellcheck="false"></label>
             <label class="feldx"><span>Passwort</span><input type="text" value="${esc(k.passwort)}" data-ke="passwort" data-id="${esc(k.id)}" autocapitalize="off" spellcheck="false"></label>
+            <div class="feldx"><span>Kunde ist</span>${artWahlHtml(k.art === 'privat' ? 'privat' : 'geschaeftlich', `data-ke-art="${esc(k.id)}"`)}</div>
         </div>` : ''}
         <div class="kunde__merk">
             <span class="label sub" style="margin:0">Merkliste · ${merk.length}</span>
@@ -3301,12 +3403,27 @@ function renderKunden() {
                 <label class="feldx"><span>Name</span><input type="text" data-kn="name" value="${esc(kundeNeu.name)}" placeholder="z. B. Emma Huber"></label>
                 <label class="feldx"><span>Benutzername</span><input type="text" data-kn="benutzer" value="${esc(kundeNeu.benutzer)}" placeholder="z. B. emma" autocapitalize="off" spellcheck="false"></label>
                 <label class="feldx"><span>Passwort</span><input type="text" data-kn="passwort" value="${esc(kundeNeu.passwort)}" placeholder="mindestens 4 Zeichen" autocapitalize="off" spellcheck="false"></label>
+                <div class="feldx"><span>Kunde ist</span>${artWahlHtml(kundeNeu.art, 'data-kn-art')}</div>
                 <button type="submit" class="btn btn--dark"><svg class="icon"><use href="#i-plus"/></svg>Konto anlegen</button>
             </div>
             <p class="summe__status" id="knStatus" aria-live="polite"></p>
         </form>
         ${kunden.length ? `<div class="kunden">${kunden.map(kundeHtml).join('')}</div>` : '<div class="empty">Noch keine Konten. Leg oben das erste an.</div>'}`;
     ladeBilder($('pageKunden'));
+}
+
+// Privat / Geschäftlich zum Anklicken (beim Anlegen, Bearbeiten und Erfassen)
+const artWahlHtml = (aktiv, attr) => `<div class="seg seg--hell art-wahl" role="radiogroup" aria-label="Privat oder Geschäftlich" ${attr}>${ARTEN.map(a =>
+    `<button type="button" role="radio" aria-checked="${a.id === aktiv}" class="${a.id === aktiv ? 'is-active' : ''}" data-art="${a.id}">${a.name}</button>`).join('')}</div>`;
+// Art eines Kontos ändern: Eintrag mit gleichem Passwort neu verschlüsseln, der Kunde sieht die neuen Preise beim nächsten Öffnen
+function kundeArtSetzen(id, art) {
+    const k = galerie.kunden[id];
+    if (!k || (k.art === 'privat' ? 'privat' : 'geschaeftlich') === art) return;
+    k.art = art; k.zv = ''; k.updated = Date.now();
+    speichern();
+    renderKunden();
+    toast(`${k.name} ist jetzt ${artName(art)}-Kunde`);
+    kontenSchreiben().then(() => renderKunden());
 }
 
 // Benutzername prüfen: klein, ohne Leerzeichen, nicht doppelt, nicht „admin“
@@ -3323,10 +3440,11 @@ function kundeAnlegen() {
     const bf = benutzerFehler(benutzer);
     if (bf) { status.textContent = bf; return feld('benutzer').focus(); }
     if (passwort.length < 4) { status.textContent = 'Das Passwort braucht mindestens 4 Zeichen.'; return feld('passwort').focus(); }
+    if (!kundeNeu.art) { status.textContent = 'Bitte wählen: Privat oder Geschäftlich.'; return $('kundeNeu').querySelector('[data-art]').focus(); }
     const id = 'k' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
-    galerie.kunden[id] = { id, name, benutzer, passwort, schluessel: zufallB64(32), updated: Date.now() };
+    galerie.kunden[id] = { id, name, benutzer, passwort, art: kundeNeu.art, schluessel: zufallB64(32), updated: Date.now() };
     wunschlisten[id] = { ids: [] };
-    kundeNeu = { name: '', benutzer: '', passwort: '', vonHand: false };
+    kundeNeu = { name: '', benutzer: '', passwort: '', art: '', vonHand: false };
     speichern();
     renderKunden(); renderStats();
     toast(`Konto für ${name} angelegt${remote ? ' · in etwa einer Minute kann sich ' + name.split(' ')[0] + ' anmelden' : ''}`);
@@ -3412,7 +3530,7 @@ function oeffnen(id) {
                 ${tags ? `<p class="tags" style="margin-top:var(--space-2)">${esc(tags)}</p>` : ''}
                 ${m.masse && m.masse.length ? `<div style="margin-top:var(--space-3)">${masseHtml(m)}</div>` : ''}`}
             </div>
-            <div class="sheet__price"><strong id="sheetPrice">${euro(m.preis)}</strong><span>Preis</span></div>
+            <div class="sheet__price${isAdmin() ? ' sheet__price--zwei' : ''}"><strong id="sheetPrice">${euro(m.preis)}</strong><span>${isAdmin() ? 'Geschäftlich' : 'Preis'}</span>${isAdmin() ? `<strong id="sheetPriceP">${euro(m.preisP)}</strong><span>Privat</span>` : ''}</div>
             ${isAdmin() ? `
             ${optionenHtml ? `<div class="buy">${optionenHtml}</div>` : ''}
             <div class="sheet__admin">
@@ -3548,15 +3666,20 @@ function rechnung() {
     if (!m) return;
     if (optionenVon(m) && wahl.option >= optionenVon(m).length) wahl.option = standardOption(m);
     const o = (optionenVon(m) && optionenVon(m)[wahl.option]) || m;   // gewählte Größe/Variante
-    const g = grundpreis(o), p = galerie.preise, fest = hatFestpreis(o);
+    const g = grundpreis(o), p = galerie.preise, fest = hatFestpreis(o), festP = hatFestP(o);
     $('sheetCalc').innerHTML = `
         ${o !== m ? `<div><span>${esc(m.optionen.art)}: ${esc(o.name)}${o.geschaetzt ? ' (geschätzt)' : ''}</span><span></span></div>` : ''}
         <div><span>Material: ${o.gramm} g × ${euro(p.gramm)}</span><span>${euro(o.gramm * p.gramm)}</span></div>
         <div><span>Druck: ${o.stunden.toLocaleString('de-DE')} h × ${euro(p.stunde)}</span><span>${euro(o.stunden * p.stunde)}</span></div>
         <div><span>× ${m.faktor}</span><span>${euro(g * m.faktor)}</span></div>
         <div${fest ? ' class="calc__alt"' : ''}><span>Auf 50 Cent aufgerundet</span><span>${euro(formelPreis(m, o))}</span></div>
-        ${fest ? `<div class="calc__fest"><span>Eigener Preis</span><span>${euro(o.preisFest)}</span></div>` : ''}`;
+        ${fest ? `<div class="calc__fest"><span>Eigener Preis</span><span>${euro(o.preisFest)}</span></div>` : ''}
+        <div class="calc__summe"><span>Geschäftlich</span><span>${euro(preisVon(m, o))}</span></div>
+        <div${festP ? ' class="calc__alt"' : ''}><span>Privat: +${aufschlag().toLocaleString('de-DE')} %, auf 50 Cent aufgerundet</span><span>${euro(formelPrivat(m, o))}</span></div>
+        ${festP ? `<div class="calc__fest"><span>Eigener Privat-Preis</span><span>${euro(o.preisFestP)}</span></div>` : ''}
+        <div class="calc__summe"><span>Privat</span><span>${euro(privatVon(m, o))}</span></div>`;
     $('sheetPrice').textContent = euro(preisVon(m, o));
+    if ($('sheetPriceP')) $('sheetPriceP').textContent = euro(privatVon(m, o));
     $('sheetMult').innerHTML = multHtml(m);
 }
 
@@ -3597,8 +3720,11 @@ function renderEdit() {
                 ${feld('Farben', eingabe('farben', m.farben, 'number'))}
             </div>
             ${opt ? '<p class="edit__hinweis">Gramm, Druckzeit und Preis stehen unten bei den Größen/Varianten. Die Standard-Auswahl ist der Grundwert des Modells.</p>'
-                : `${feld('Preis', `<span class="einheit preis-feld"><input type="number" min="0" step="0.5" inputmode="decimal" value="${hatFestpreis(m) ? m.preisFest : ''}" placeholder="${formelPreis(m).toLocaleString('de-DE', { minimumFractionDigits: 2 })} (Formel)" data-feld="preisFest" data-id="${esc(m.id)}"><span>€</span></span>`)}
-                <p class="edit__hinweis">${hatFestpreis(m) ? `Eigener Preis. Nach der Formel wären es ${euro(formelPreis(m))}. Feld leeren = wieder nach Formel.` : 'Leer lassen = Preis nach der Formel. Mit einem Betrag gilt dein eigener Preis.'}</p>`}
+                : `<div class="edit__raster">
+                    ${feld('Preis geschäftlich', `<span class="einheit preis-feld"><input type="number" min="0" step="0.5" inputmode="decimal" value="${hatFestpreis(m) ? m.preisFest : ''}" placeholder="${zahlText(formelPreis(m))} (Formel)" data-feld="preisFest" data-id="${esc(m.id)}"><span>€</span></span>`)}
+                    ${feld('Preis privat', `<span class="einheit preis-feld"><input type="number" min="0" step="0.5" inputmode="decimal" value="${hatFestP(m) ? m.preisFestP : ''}" placeholder="${zahlText(formelPrivat(m))} (+${aufschlag().toLocaleString('de-DE')} %)" data-feld="preisFestP" data-id="${esc(m.id)}"><span>€</span></span>`)}
+                </div>
+                <p class="edit__hinweis">Leer lassen = nach der Formel (grau). Privat ist der Geschäftspreis +${aufschlag().toLocaleString('de-DE')} %, auf 50 Cent aufgerundet. Mit einem Betrag gilt dein eigener Preis.</p>`}
             <label class="feldx feldx--zeile"><span>Mit AMS (mehrere Farben auf einer Platte)</span><input type="checkbox" class="schalter" data-feld="ams" data-id="${esc(m.id)}"${m.ams ? ' checked' : ''}></label>
             ${feld('MakerWorld-Link (Teil nach der Nummer)', eingabe('slug', m.slug))}
         </div>
@@ -3629,13 +3755,14 @@ function renderEdit() {
                     <input class="o-masse" type="text" value="${esc(o.masse || '')}" data-opt="${i}" data-opt-feld="masse" placeholder="Maße" aria-label="Maße">
                     <label class="o-g einheit"><input type="number" step="any" min="0" inputmode="decimal" value="${o.gramm}" data-opt="${i}" data-opt-feld="gramm" aria-label="Gramm" title="${o.geschaetzt ? 'geschätzt' : 'Gramm'}"><span>g${o.geschaetzt ? ' ~' : ''}</span></label>
                     <label class="o-h einheit"><input type="number" step="any" min="0" inputmode="decimal" value="${o.stunden}" data-opt="${i}" data-opt-feld="stunden" aria-label="Stunden" title="${o.geschaetzt ? 'geschätzt' : 'Stunden'}"><span>h${o.geschaetzt ? ' ~' : ''}</span></label>
-                    <label class="o-p einheit preis-feld" title="Eigener Preis. Leer = Formel (${euro(formelPreis(m, o))})"><input type="number" step="0.5" min="0" inputmode="decimal" value="${hatFestpreis(o) ? o.preisFest : ''}" placeholder="${formelPreis(m, o).toLocaleString('de-DE', { minimumFractionDigits: 2 })}" data-opt="${i}" data-opt-feld="preis" aria-label="Preis (leer = Formel)"><span>€</span></label>
+                    <label class="o-p einheit preis-feld" title="Geschäftlich: eigener Preis. Leer = Formel (${euro(formelPreis(m, o))})"><input type="number" step="0.5" min="0" inputmode="decimal" value="${hatFestpreis(o) ? o.preisFest : ''}" placeholder="${zahlText(formelPreis(m, o))}" data-opt="${i}" data-opt-feld="preis" aria-label="Preis geschäftlich (leer = Formel)"><span>€ G</span></label>
+                    <label class="o-pp einheit preis-feld" title="Privat: eigener Preis. Leer = Geschäftspreis +${aufschlag().toLocaleString('de-DE')} % (${euro(formelPrivat(m, o))})"><input type="number" step="0.5" min="0" inputmode="decimal" value="${hatFestP(o) ? o.preisFestP : ''}" placeholder="${zahlText(formelPrivat(m, o))}" data-opt="${i}" data-opt-feld="preisP" aria-label="Preis privat (leer = Geschäftspreis plus Aufschlag)"><span>€ P</span></label>
                     <input class="o-std" type="radio" name="optStandard" ${o.standard ? 'checked' : ''} data-opt="${i}" data-opt-feld="standard" aria-label="Standard-Auswahl" title="Vorauswahl für Kunden">
                     <button type="button" class="mini-btn mini-btn--weg o-weg" data-opt-weg="${i}" aria-label="Entfernen"><svg class="icon"><use href="#i-x"/></svg></button>
                 </div>`).join('')}
             </div>
             <button type="button" class="text-btn" data-opt-neu><svg class="icon"><use href="#i-plus"/></svg>${esc(opt)} hinzufügen</button>
-            <p class="edit__hinweis">Der Punkt rechts markiert die Vorauswahl für Kunden. „~“ heißt geschätzt. Preis leer = nach der Formel (grau vorgeschlagen), mit Betrag = dein eigener Preis.</p>`
+            <p class="edit__hinweis">Der Punkt rechts markiert die Vorauswahl für Kunden. „~“ heißt geschätzt. „€ G“ = geschäftlich, „€ P“ = privat. Preis leer = nach der Formel (grau vorgeschlagen), mit Betrag = dein eigener Preis.</p>`
             : '<p class="edit__hinweis">Keine Auswahl. Mit „Größe“ oder „Variante“ bekommt jede Auswahl einen eigenen Preis.</p>'}
         </div>
         <p class="edit__hinweis">Modell-Nr. ${esc(m.id)} · Änderungen werden sofort gespeichert.</p>`;
@@ -3649,8 +3776,14 @@ function geaendert(m, editNeu, ausListe) {
         speichern();
         const zeile = document.querySelector(`.reihe [data-id="${CSS.escape(m.id)}"]`)?.closest('.reihe');
         const v = { ...m, ...mitOptionen(m, false) };
-        const preis = zeile && zeile.querySelector('.reihe__preis');
-        if (preis && preis.tagName === 'SPAN') preis.textContent = (v.ab ? 'ab ' : '') + euro(v.preis);
+        if (zeile) {
+            // Größen/Varianten: „ab“-Preise neu; sonst nur den grauen Vorschlag für Privat (hängt am Geschäftspreis), damit der Cursor bleibt
+            const g = zeile.querySelector('[data-art-preis="g"]'), p = zeile.querySelector('[data-art-preis="p"]');
+            if (g) g.lastChild.textContent = (v.ab ? 'ab ' : '') + euro(v.preis);
+            if (p) p.lastChild.textContent = (v.abP ? 'ab ' : '') + euro(v.preisP);
+            const pp = zeile.querySelector('[data-feld="preisFestP"]');
+            if (pp) { pp.placeholder = zahlText(formelPrivat(m)); pp.closest('label').title = `Privat: eigener Preis. Leer = Geschäftspreis +${aufschlag().toLocaleString('de-DE')} % (${euro(formelPrivat(m))})`; }
+        }
         renderStats();
         return;
     }
@@ -3682,15 +3815,16 @@ function aendereFeld(id, feld, el, ausListe) {
     if (!m) return;
     if (feld === 'set' || feld === 'ams') { if (el.checked) m[feld] = true; else delete m[feld]; }
     else if (feld === 'masse') m.masse = el.value.split('\n').map(s => s.trim()).filter(Boolean);
-    else if (feld === 'preisFest') { if (el.value.trim() === '') delete m.preisFest; else m.preisFest = Math.round(zahl(el.value) * 100) / 100; }
+    else if (feld === 'preisFest' || feld === 'preisFestP') { if (el.value.trim() === '') delete m[feld]; else m[feld] = Math.round(zahl(el.value) * 100) / 100; }
     else if (['gramm', 'stunden', 'platten', 'farben'].includes(feld)) m[feld] = feld === 'platten' || feld === 'farben' ? Math.max(1, Math.round(zahl(el.value))) : zahl(el.value);
     else {
         const v = el.value.trim();
         if (feld === 'name' && !v) { el.value = m.name; return; }
         m[feld] = v;
     }
-    geaendert(m, feld === 'masse' || feld === 'ams' || feld === 'preisFest', ausListe);
-    if (feld === 'preisFest') toast(hatFestpreis(m) ? `${m.name}: eigener Preis ${euro(m.preisFest)}` : `${m.name}: Preis wieder nach Formel (${euro(formelPreis(m))})`);
+    geaendert(m, feld === 'masse' || feld === 'ams' || feld === 'preisFest' || feld === 'preisFestP', ausListe);
+    if (feld === 'preisFest') toast(hatFestpreis(m) ? `${m.name}: eigener Geschäftspreis ${euro(m.preisFest)}` : `${m.name}: Geschäftspreis wieder nach Formel (${euro(formelPreis(m))})`);
+    if (feld === 'preisFestP') toast(hatFestP(m) ? `${m.name}: eigener Privat-Preis ${euro(m.preisFestP)}` : `${m.name}: Privat-Preis wieder Geschäftspreis +${aufschlag().toLocaleString('de-DE')} % (${euro(formelPrivat(m))})`);
 }
 
 function aendereEdit(el) {
@@ -3706,8 +3840,12 @@ function aendereEdit(el) {
         if (f === 'standard') ol.forEach((x, i) => { if (i === +el.dataset.opt) x.standard = true; else delete x.standard; });
         else if (f === 'gramm' || f === 'stunden') { o[f] = zahl(el.value); delete o.geschaetzt; }
         else if (f === 'masse') { if (el.value.trim()) o.masse = el.value.trim(); else delete o.masse; }
-        else if (f === 'preis') {
-            if (el.value.trim() === '') delete o.preisFest; else o.preisFest = Math.round(zahl(el.value) * 100) / 100;
+        else if (f === 'preis' || f === 'preisP') {
+            const k = f === 'preis' ? 'preisFest' : 'preisFestP';
+            if (el.value.trim() === '') delete o[k]; else o[k] = Math.round(zahl(el.value) * 100) / 100;
+            // Privat-Vorschlag hängt am Geschäftspreis: grau neu setzen, ohne das Formular neu zu zeichnen
+            const pp = f === 'preis' && el.closest('[data-opt-zeile]')?.querySelector('[data-opt-feld="preisP"]');
+            if (pp) pp.placeholder = zahlText(formelPrivat(m, o));
             wahl.option = +el.dataset.opt;   // Rechnung oben zeigt gleich diese Größe
             document.querySelectorAll('[data-option]').forEach(b => { b.classList.toggle('is-active', +b.dataset.option === wahl.option); b.setAttribute('aria-checked', +b.dataset.option === wahl.option); });
         }
@@ -3888,6 +4026,9 @@ function loeschen(id) {
    Ereignisse
 ========================================================== */
 
+$('aufschlag').addEventListener('change', e => { if (isAdmin()) aufschlagSetzen(e.target.value); });
+$('aufschlag').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
+
 $('seg').addEventListener('click', e => {
     const b = e.target.closest('button');
     if (!b || b.dataset.view === ansicht) return;
@@ -4045,6 +4186,15 @@ document.addEventListener('click', e => {
         if (kb) { kundeBearbeiten = kundeBearbeiten === kb.dataset.kundeBearbeiten ? null : kb.dataset.kundeBearbeiten; renderKunden(); $('pageKunden').querySelector('[data-ke="name"]')?.focus(); return; }
         const kw = e.target.closest('[data-kunde-weg]');
         if (kw) return kundeEntfernen(kw.dataset.kundeWeg);
+        // Privat / Geschäftlich: beim Anlegen, beim Bearbeiten eines Kontos, beim Erfassen, Kundenansicht des Admins
+        const ab = e.target.closest('.art-wahl [data-art]');
+        if (ab) {
+            const box = ab.closest('.art-wahl'), art = ab.dataset.art;
+            if ('knArt' in box.dataset) { kundeNeu.art = art; $('knStatus').textContent = ''; box.querySelectorAll('[data-art]').forEach(b => { b.classList.toggle('is-active', b === ab); b.setAttribute('aria-checked', b === ab); }); return; }
+            if (box.dataset.keArt) return kundeArtSetzen(box.dataset.keArt, art);
+            if ('eArt' in box.dataset) return erfassenArt(art);
+            if ('vorschauArt' in box.dataset) { vorschauArt = art; return render(); }
+        }
     }
     const mult = e.target.closest('[data-mult]');
     if (mult && rolle === 'admin') {
@@ -4084,7 +4234,7 @@ document.addEventListener('click', e => {
     const so = e.target.closest('.such__opt');
     if (so) return suchWaehlen(so.closest('.such'), so.dataset.wert);
     // Bestellung von Hand erfassen
-    if (e.target.closest('[data-erfassen]')) { erfassen = { konto: '', name: '', tel: '', notiz: '', positionen: [neuePosition()] }; renderBestellungen(); $('erfassen').querySelector('[data-e-feld="name"]').focus(); return; }
+    if (e.target.closest('[data-erfassen]')) { erfassen = { konto: '', art: 'privat', name: '', tel: '', notiz: '', positionen: [neuePosition()] }; renderBestellungen(); $('erfassen').querySelector('[data-e-feld="name"]').focus(); return; }
     if (e.target.closest('[data-erfassen-zu]')) { erfassen = null; return renderBestellungen(); }
     if (e.target.closest('[data-e-neu]')) { erfassen.positionen.push(neuePosition()); return erfassenZeichnen(); }
     const ew = e.target.closest('[data-e-weg]');
@@ -4232,8 +4382,8 @@ async function encrypt(keyBytes, obj) {
     return { iv: bufB64(iv), data: bufB64(data), mac: bufB64(mac) };
 }
 const zufallB64 = n => bufB64(crypto.getRandomValues(new Uint8Array(n)));
-async function neuerEintrag(passwort, obj) {
-    const e = { v: 1, salt: zufallB64(16), iter: 600000 };
+async function neuerEintrag(passwort, obj, salt) {
+    const e = { v: 1, salt: salt || zufallB64(16), iter: 600000 };
     return { ...e, ...(await encrypt(await deriveKey(passwort, e), obj)) };
 }
 // Merkliste eines Kontos: AES-GCM mit dem zufälligen Schlüssel des Kontos
